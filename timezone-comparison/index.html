@@ -1,0 +1,211 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Compare live clocks and find meeting times across time zones.">
+  <meta name="theme-color" content="#eef3f8">
+  <title>Meeting Planner</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="time.js" defer></script>
+  <script src="app.js" defer></script>
+  <link rel="stylesheet" href="../utility-nav.css">
+  <script src="../utility-nav.js" defer></script>
+</head>
+<body>
+  <nav class="micro-nav" aria-label="Utility navigation">
+    <div class="micro-nav-inner">
+      <a href="../index.html">All utilities</a>
+      <div data-browser-bookmark></div>
+    </div>
+  </nav>
+  <header class="site-header">
+    <div class="shell masthead">
+      <h1 class="brand"><span class="brand-icon" aria-hidden="true"><span></span></span>Meeting <strong>Planner</strong></h1>
+      <label class="format-label">Time format
+        <select id="format" aria-label="Time format">
+          <option value="24">24-hour</option>
+          <option value="12">12-hour</option>
+        </select>
+      </label>
+    </div>
+  </header>
+
+  <main class="shell">
+    <section class="summary" aria-label="Selected time">
+      <div>
+        <span class="clock-mode" id="clock-mode">Local time</span>
+        <p class="hero-time"><time id="hero-time">—</time><span id="hero-offset"></span></p>
+        <p class="hero-date" id="hero-date"></p>
+      </div>
+      <div class="summary-right">
+        <p class="hero-count" id="hero-count">—</p>
+        <p id="hero-coverage">Within working hours</p>
+        <button class="button now-button" id="now" type="button">Go to now</button>
+      </div>
+    </section>
+
+    <section class="panel board-panel" aria-labelledby="board-title">
+      <div class="panel-heading board-heading">
+        <div>
+          <h2 id="board-title">Compare time zones</h2>
+          <p class="hint" id="board-hint">The timeline follows your reference zone.</p>
+        </div>
+        <form class="zone-form" id="zone-form" autocomplete="off">
+          <div class="search-wrap">
+            <label class="sr-only" for="zone-search">Search place, postal code, or time zone</label>
+            <input id="zone-search" type="text" role="combobox" aria-controls="zone-options" aria-expanded="false" aria-autocomplete="list" placeholder="City, postal code, or time zone…" maxlength="120" spellcheck="false">
+            <div class="zone-popup" id="zone-popup" hidden>
+              <ul id="zone-options" class="zone-options" role="listbox" aria-label="Places and time zones"></ul>
+              <p id="place-status" class="hint" role="status" hidden></p>
+            </div>
+          </div>
+          <button class="button primary" type="submit">Add place</button>
+        </form>
+      </div>
+
+      <div class="planner">
+        <div class="field">
+          <label for="reference">Browser time zone</label>
+          <output id="reference"></output>
+        </div>
+        <div class="field">
+          <label for="date">Date</label>
+          <div class="date-control">
+            <button type="button" class="button arrow" id="previous-day" aria-label="Previous day">‹</button>
+            <input type="date" id="date">
+            <button type="button" class="button arrow" id="next-day" aria-label="Next day">›</button>
+          </div>
+        </div>
+        <div class="field">
+          <label for="time">Time in reference zone</label>
+          <input type="time" id="time" step="60">
+        </div>
+      </div>
+
+      <div class="highlight-controls" role="group" aria-label="Timeline highlights in each zone’s local time">
+        <div class="highlight-range">
+          <label><input id="highlight-work" type="checkbox" checked> Highlight working hours</label>
+          <div class="highlight-times">
+            <input id="highlight-work-start" type="time" value="09:00" aria-label="Working hours start">
+            <span aria-hidden="true">–</span>
+            <input id="highlight-work-end" type="time" value="17:00" aria-label="Working hours end">
+          </div>
+        </div>
+        <div class="highlight-range">
+          <label><input id="highlight-rest" type="checkbox" checked> Highlight rest hours</label>
+          <div class="highlight-times">
+            <input id="highlight-rest-start" type="time" value="22:00" aria-label="Rest hours start">
+            <span aria-hidden="true">–</span>
+            <input id="highlight-rest-end" type="time" value="07:00" aria-label="Rest hours end">
+          </div>
+        </div>
+        <p id="highlight-error" class="hint" role="status" hidden></p>
+      </div>
+
+      <div class="board-scroll" id="board-scroll" role="region" aria-label="Time zone timeline" tabindex="0">
+        <div class="board" id="board">
+          <div class="board-row axis-row">
+            <div class="city-column axis-city">Location / local time</div>
+            <div class="timeline axis" id="axis" aria-hidden="true"></div>
+          </div>
+          <div id="rows"></div>
+          <div class="board-row ruler-row">
+            <div class="city-column axis-city"><label for="scrub">Selected time</label></div>
+            <div class="ruler">
+              <input id="scrub" type="range" min="0" max="1439" step="1" value="0">
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="board-foot">
+        <div class="legend">
+          <span id="legend-work"><i class="swatch work" aria-hidden="true"></i>Working hours</span>
+          <span id="legend-rest"><i class="swatch rest" aria-hidden="true"></i>Rest hours</span>
+          <span><i class="swatch cursor" aria-hidden="true"></i>Selected time</span>
+        </div>
+        <p id="status" class="hint" role="status"></p>
+        <p class="search-credit">Place search by <a href="https://open-meteo.com/en/docs/geocoding-api" target="_blank" rel="noopener noreferrer">Open-Meteo</a> · <a href="https://www.geonames.org/" target="_blank" rel="noopener noreferrer">GeoNames</a></p>
+      </div>
+    </section>
+
+    <section class="panel meetings" aria-labelledby="meeting-title">
+      <div class="panel-heading">
+        <div>
+          <h2 id="meeting-title">Find a meeting time</h2>
+          <p class="hint">Suggestions use each zone’s working-hours settings to find overlaps for the full meeting.</p>
+        </div>
+        <label class="format-label">Duration
+          <select id="duration" aria-label="Meeting duration">
+            <option value="15">15 minutes</option>
+            <option value="30" selected>30 minutes</option>
+            <option value="45">45 minutes</option>
+            <option value="60">1 hour</option>
+            <option value="90">1½ hours</option>
+            <option value="120">2 hours</option>
+          </select>
+        </label>
+      </div>
+      <div class="meeting-body">
+        <div id="suggestions" class="suggestions"></div>
+        <p class="hint" id="meeting-empty" hidden></p>
+      </div>
+      <div class="board-foot export">
+        <p class="hint" id="export-status" role="status">Share the selected time and duration.</p>
+        <div class="actions">
+          <button class="button" id="copy" type="button">Copy times</button>
+          <button class="button" id="calendar" type="button">Download .ics</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <dialog id="zone-dialog" aria-labelledby="zone-dialog-title">
+    <form id="hours-form">
+      <div class="dialog-heading">
+        <h2 id="zone-dialog-title">Working hours</h2>
+        <p class="hint" id="dialog-zone"></p>
+      </div>
+      <div class="dialog-body">
+        <div class="hours">
+          <div class="field"><label for="work-start">Start</label><input id="work-start" type="time" required></div>
+          <div class="field"><label for="work-end">End</label><input id="work-end" type="time" required></div>
+        </div>
+        <label class="check"><input id="weekends" type="checkbox"> Include weekends</label>
+        <p class="hint">An end time before the start time continues into the next day.</p>
+        <p class="hint" id="hours-error" role="alert" hidden></p>
+      </div>
+      <div class="dialog-actions">
+        <button class="button danger" id="remove-zone" type="button">Remove zone</button>
+        <div class="actions"><button class="button" id="cancel-hours" type="button">Cancel</button><button class="button primary" type="submit">Save hours</button></div>
+      </div>
+    </form>
+  </dialog>
+
+  <dialog id="copy-dialog" aria-labelledby="copy-title">
+    <form method="dialog">
+      <div class="dialog-heading">
+        <h2 id="copy-title">Copy meeting times</h2>
+        <p class="hint">Use your keyboard or device controls to copy the selected text.</p>
+      </div>
+      <div class="dialog-body"><textarea id="copy-text" aria-label="Meeting times" readonly rows="6"></textarea></div>
+      <div class="dialog-actions"><button class="button" type="submit">Close</button></div>
+    </form>
+  </dialog>
+
+  <template id="row-template">
+    <div class="board-row">
+      <div class="city-column zone-city">
+        <div class="row-info">
+          <div class="zone-name"></div>
+          <div class="zone-meta"><time class="zone-time"></time><span class="zone-offset"></span></div>
+          <div class="zone-day"></div>
+        </div>
+        <button class="button city-settings" type="button">⋯</button>
+      </div>
+      <div class="timeline zone-timeline" aria-hidden="true"></div>
+    </div>
+  </template>
+</body>
+</html>

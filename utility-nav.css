@@ -1,0 +1,70 @@
+.micro-nav {
+  border-bottom: 1px solid #d9e1eb;
+  background: #eaf1f8;
+  color: #172334;
+  font: .875rem/1.35 system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+.micro-nav-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 5px 12px;
+  width: min(1120px, calc(100% - 40px));
+  min-height: 41px;
+  margin-inline: auto;
+  padding-block: 4px;
+  box-sizing: border-box;
+}
+.micro-embedded .micro-nav { display: none; }
+.micro-nav a { color: #214d80; text-decoration: none; font-weight: 650; }
+.micro-nav a:hover { text-decoration: underline; }
+.micro-nav a:focus-visible { outline: 2px solid #39638e; outline-offset: 3px; }
+
+.utility-toolbar-icon {
+  display: inline-block;
+  flex: none;
+  width: 23px;
+  height: 23px;
+  background: url("assets/utility-toolbar.png") no-repeat;
+  background-size: 200% 100%;
+}
+.bookmark-icon { background-position: left center; }
+.standalone-icon { background-position: right center; }
+
+.micro-bookmark-help { position: relative; color: #214d80; font: .8125rem/1.35 system-ui, sans-serif; }
+.micro-bookmark-help summary {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  min-height: 35px;
+  padding: 3px 8px 3px 4px;
+  border: 1px solid #cbd9e8;
+  border-radius: 6px;
+  background: #fff;
+  font-weight: 700;
+  list-style: none;
+  white-space: nowrap;
+  cursor: pointer;
+}
+.micro-bookmark-help summary::-webkit-details-marker { display: none; }
+.micro-bookmark-help summary:hover, .micro-bookmark-help[open] summary { background: #eaf1f8; }
+.micro-bookmark-instructions {
+  position: absolute;
+  z-index: 20;
+  inset-inline-end: 0;
+  width: min(17rem, calc(100vw - 28px));
+  margin-top: 5px;
+  padding: 9px 11px;
+  border: 1px solid #cbd9e8;
+  border-radius: 7px;
+  background: #fff;
+  color: #172334;
+  box-shadow: 0 5px 18px #172f4e25;
+}
+.micro-bookmark-instructions p { margin: 0; }
+.micro-bookmark-instructions p + p { margin-top: 6px; }
+
+@media (max-width: 540px) {
+  .micro-nav-inner { width: calc(100% - 24px); }
+}

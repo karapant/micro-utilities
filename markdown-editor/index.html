@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Write Markdown with a live preview for tables and LaTeX math.">
+  <meta name="theme-color" content="#f0f3f7">
+  <title>Markdown Editor</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="vendor/markdown-it.min.js" defer></script>
+  <script src="vendor/katex.js" defer></script>
+  <script src="app.js" defer></script>
+  <link rel="stylesheet" href="../utility-nav.css">
+  <script src="../utility-nav.js" defer></script>
+</head>
+<body>
+  <nav class="micro-nav" aria-label="Utility navigation">
+    <div class="micro-nav-inner">
+      <a href="../index.html">All utilities</a>
+      <div data-browser-bookmark></div>
+    </div>
+  </nav>
+  <header class="site-header">
+    <div class="shell header-inner">
+      <h1 class="brand"><span class="brand-icon" aria-hidden="true">M↓</span><span>Markdown <strong>Editor</strong></span></h1>
+      <button class="button" type="button" id="example">Load example</button>
+    </div>
+  </header>
+
+  <main class="shell">
+    <section class="panel" aria-labelledby="workspace">
+      <div class="panel-heading">
+        <h2 id="workspace">Write Markdown</h2>
+        <div class="actions">
+          <button class="button" id="open" type="button">Open file</button>
+          <input id="file" type="file" accept=".md,.markdown,.txt,text/markdown,text/plain" hidden>
+          <button class="button" id="clear" type="button" disabled>Clear</button>
+          <button class="button" id="copy-source" type="button" disabled>Copy Markdown</button>
+          <button class="button primary" id="download" type="button" disabled>Download .md</button>
+        </div>
+      </div>
+      <div class="view-bar">
+        <fieldset class="view-options">
+          <legend class="sr-only">Editor view</legend>
+          <label><input type="radio" name="view" value="split" checked><span>Split</span></label>
+          <label><input type="radio" name="view" value="edit"><span>Editor</span></label>
+          <label><input type="radio" name="view" value="preview"><span>Preview</span></label>
+        </fieldset>
+        <p class="hint" id="counts">0 words · 0 characters</p>
+      </div>
+      <div class="editors markdown-editors" id="panes" data-view="split">
+        <div class="editor">
+          <div class="editor-heading"><label for="source">Markdown</label></div>
+          <div class="format-tools" role="group" aria-label="Markdown formatting">
+            <div class="tool-group">
+              <button type="button" class="button tool" data-format="heading" title="Heading" aria-label="Heading"><strong aria-hidden="true">H</strong></button>
+              <button type="button" class="button tool" data-format="bold" title="Bold (Ctrl/⌘ B)" aria-label="Bold" aria-keyshortcuts="Control+B Meta+B"><strong aria-hidden="true">B</strong></button>
+              <button type="button" class="button tool" data-format="italic" title="Italic (Ctrl/⌘ I)" aria-label="Italic" aria-keyshortcuts="Control+I Meta+I"><i aria-hidden="true">I</i></button>
+              <button type="button" class="button tool" data-format="underline" title="Underline (Ctrl/⌘ U)" aria-label="Underline" aria-keyshortcuts="Control+U Meta+U"><u aria-hidden="true">U</u></button>
+              <button type="button" class="button tool" data-format="strike" title="Strikethrough" aria-label="Strikethrough"><s aria-hidden="true">S</s></button>
+            </div>
+            <div class="tool-group">
+              <button type="button" class="button tool" data-format="bullet" title="Bullet list" aria-label="Bullet list"><span class="list-icon" aria-hidden="true"><span>•</span><span>•</span><span>•</span></span></button>
+              <button type="button" class="button tool" data-format="number" title="Numbered list" aria-label="Numbered list"><span class="list-icon" aria-hidden="true"><span>1</span><span>2</span><span>3</span></span></button>
+              <button type="button" class="button tool" data-format="task" title="Task list" aria-label="Task list"><span class="list-icon task-icon" aria-hidden="true"><span>☑</span><span>☐</span></span></button>
+              <button type="button" class="button tool" data-format="quote" title="Block quote" aria-label="Block quote"><span class="quote-icon" aria-hidden="true">❝</span></button>
+              <button type="button" class="button tool" data-format="rule" title="Horizontal rule" aria-label="Horizontal rule"><span aria-hidden="true">―</span></button>
+            </div>
+            <div class="tool-group">
+              <button type="button" class="button tool" data-format="link" title="Link (Ctrl/⌘ K)" aria-label="Link" aria-keyshortcuts="Control+K Meta+K"><span class="link-icon" aria-hidden="true"></span></button>
+              <button type="button" class="button tool" data-format="image" title="Image" aria-label="Image"><span class="image-icon" aria-hidden="true"></span></button>
+              <button type="button" class="button tool" data-format="table" title="Table" aria-label="Table"><span class="table-icon" aria-hidden="true"></span></button>
+              <button type="button" class="button tool mono-icon" data-format="code" title="Inline code" aria-label="Inline code"><span aria-hidden="true">&lt;/&gt;</span></button>
+              <button type="button" class="button tool mono-icon" data-format="fence" title="Code block" aria-label="Code block"><span aria-hidden="true">{ }</span></button>
+            </div>
+            <div class="tool-group">
+              <button type="button" class="button tool" data-format="math" title="Inline math" aria-label="Inline math"><span aria-hidden="true">ƒ</span></button>
+              <button type="button" class="button tool" data-format="display" title="Display math" aria-label="Display math"><span aria-hidden="true">∑</span></button>
+            </div>
+          </div>
+          <textarea id="source" placeholder="Paste or type Markdown…" spellcheck="false" autocapitalize="off"></textarea>
+        </div>
+        <div class="editor">
+          <div class="editor-heading"><span class="field-label" id="preview-label">Live preview</span></div>
+          <div id="preview" class="output preview" role="region" aria-labelledby="preview-label" tabindex="0" data-placeholder="Your preview appears here…"></div>
+        </div>
+      </div>
+      <div class="panel-foot">
+        <div class="actions preferences">
+          <label class="image-option"><input id="save-draft" type="checkbox"> Save draft on this device</label>
+          <label class="image-option"><input id="load-images" type="checkbox"> Load images from their URLs</label>
+        </div>
+        <p class="status" id="status" role="status">Your Markdown stays in your browser.</p>
+      </div>
+    </section>
+  </main>
+</body>
+</html>

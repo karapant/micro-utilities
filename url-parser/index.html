@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Parse a URL, edit query parameters, and encode or decode URL components.">
+  <meta name="theme-color" content="#f0f3f7">
+  <title>URL Parser</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="app.js" defer></script>
+  <link rel="stylesheet" href="../utility-nav.css">
+  <script src="../utility-nav.js" defer></script>
+</head>
+<body>
+  <nav class="micro-nav" aria-label="Utility navigation">
+    <div class="micro-nav-inner">
+      <a href="../index.html">All utilities</a>
+      <div data-browser-bookmark></div>
+    </div>
+  </nav>
+  <header class="site-header">
+    <div class="shell header-inner">
+      <h1 class="brand"><span class="brand-icon" aria-hidden="true">://</span><span>URL <strong>Parser</strong></span></h1>
+      <button class="button" type="button" id="example">Load example</button>
+    </div>
+  </header>
+
+  <main class="shell">
+    <section class="panel" aria-labelledby="workspace">
+      <div class="panel-heading">
+        <h2 id="workspace">Inspect a URL</h2>
+        <div class="actions">
+          <button class="button" id="clear" type="button" disabled>Clear</button>
+          <button class="button primary" id="copy-url" type="button" disabled>Copy URL</button>
+        </div>
+      </div>
+      <div class="stack">
+        <div class="field">
+          <label for="source">URL</label>
+          <input id="source" type="text" inputmode="url" autocomplete="off" spellcheck="false" autocapitalize="off" placeholder="https://example.com/search?q=hello or /search?q=hello" aria-describedby="status">
+        </div>
+        <details id="base-options" class="base-options">
+          <summary>Resolve a relative URL</summary>
+          <div class="field">
+            <label for="base">Base URL</label>
+            <input id="base" type="text" inputmode="url" autocomplete="off" spellcheck="false" autocapitalize="off" placeholder="https://example.com/docs/" aria-describedby="status">
+          </div>
+        </details>
+        <div class="field" id="resolved-field" hidden>
+          <label for="resolved">Resolved URL</label>
+          <input id="resolved" readonly spellcheck="false">
+        </div>
+        <div class="grid url-parts">
+          <div class="field"><label for="scheme">Scheme</label><input id="scheme" readonly placeholder="—"></div>
+          <div class="field"><label for="host">Hostname</label><input id="host" readonly placeholder="—"></div>
+          <div class="field"><label for="port">Port</label><input id="port" readonly placeholder="—"></div>
+          <div class="field"><label for="path">Path</label><input id="path" readonly placeholder="—"></div>
+          <div class="field"><label for="fragment">Fragment</label><input id="fragment" readonly placeholder="—"></div>
+          <div class="field"><label for="origin">Origin</label><input id="origin" readonly placeholder="—"></div>
+        </div>
+      </div>
+      <div class="panel-foot">
+        <p>Your URLs stay in your browser.</p>
+        <p class="status" id="status" role="status">Enter a URL with its scheme.</p>
+      </div>
+    </section>
+
+    <section class="panel" aria-labelledby="query-heading">
+      <div class="panel-heading">
+        <h2 id="query-heading">Query parameters</h2>
+        <div class="actions">
+          <button class="button" id="undo-cleanup" type="button" hidden>Undo removal</button>
+          <button class="button" id="remove-tracking" title="Remove utm_* and common click identifiers" type="button" disabled>Remove tracking</button>
+          <button class="button" id="add" type="button" disabled>Add parameter</button>
+        </div>
+      </div>
+      <div class="stack">
+        <p class="hint" id="param-count">Query parameters appear here.</p>
+        <div class="param-list" id="params"></div>
+      </div>
+    </section>
+
+    <section class="panel codec" aria-labelledby="codec-heading">
+      <div class="panel-heading">
+        <h2 id="codec-heading">Percent-encoding</h2>
+        <div class="actions">
+          <select id="codec-mode" aria-label="Percent-encoding mode">
+            <option value="component">URL component</option>
+            <option value="form">Form value (+ for spaces)</option>
+          </select>
+          <button class="button" id="encode" type="button">Encode component</button>
+          <button class="button" id="decode" type="button">Decode component</button>
+        </div>
+      </div>
+      <div class="editors">
+        <div class="editor">
+          <div class="editor-heading"><label for="codec-input">Input</label></div>
+          <textarea id="codec-input" placeholder="Paste a path segment or query value…" spellcheck="false"></textarea>
+        </div>
+        <div class="editor">
+          <div class="editor-heading"><label for="codec-output">Output</label></div>
+          <textarea id="codec-output" readonly></textarea>
+        </div>
+      </div>
+      <div class="panel-foot">
+        <p class="status" id="codec-status" role="status">Spaces encode as <code>%20</code>.</p>
+        <div class="actions">
+          <button class="button" id="reuse-codec" type="button" disabled>Use as input</button>
+          <button class="button" id="copy-codec" type="button" disabled>Copy result</button>
+        </div>
+      </div>
+    </section>
+
+    <template id="row-template">
+      <div class="param-row">
+        <label class="field"><span class="field-label">Name</span><input type="text" spellcheck="false" autocomplete="off" data-key></label>
+        <label class="field"><span class="field-label">Value</span><input type="text" spellcheck="false" autocomplete="off" data-value></label>
+        <button class="button" type="button" data-remove>Remove</button>
+      </div>
+    </template>
+  </main>
+</body>
+</html>

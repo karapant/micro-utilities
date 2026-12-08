@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Convert measurements, including mixed units, metric, US customary, and imperial units.">
+  <meta name="theme-color" content="#f0f3f7">
+  <title>Unit Converter</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="units.js" defer></script>
+  <script src="app.js" defer></script>
+  <link rel="stylesheet" href="../utility-nav.css">
+  <script src="../utility-nav.js" defer></script>
+</head>
+<body>
+  <nav class="micro-nav" aria-label="Utility navigation">
+    <div class="micro-nav-inner">
+      <a href="../index.html">All utilities</a>
+      <div data-browser-bookmark></div>
+    </div>
+  </nav>
+  <header class="site-header">
+    <div class="shell header-inner">
+      <h1 class="brand"><span class="brand-icon" aria-hidden="true">⇄</span><span>Unit <strong>Converter</strong></span></h1>
+      <button class="button" type="button" id="example">Load example</button>
+    </div>
+  </header>
+
+  <main class="shell">
+    <section class="panel" aria-labelledby="convert-heading">
+      <div class="panel-heading">
+        <h2 id="convert-heading">Conversion</h2>
+        <button class="button primary" type="button" id="copy">Copy result</button>
+      </div>
+      <fieldset class="measurement-picker" id="category">
+        <legend class="sr-only">Measurement</legend>
+      </fieldset>
+      <div class="conversion">
+        <div class="field amount-field">
+          <label for="amount">Value</label>
+          <input type="text" id="amount" value="1" autocomplete="off" spellcheck="false" aria-describedby="input-hint status">
+        </div>
+        <div class="field from-field">
+          <label id="from-label" for="from">From</label>
+          <button class="button unit-trigger" type="button" id="from" aria-haspopup="dialog" aria-controls="unit-picker" aria-labelledby="from-label from-symbol from-name">
+            <span class="unit-symbol" id="from-symbol"></span>
+            <span class="unit-name" id="from-name"></span>
+            <span class="chevron" aria-hidden="true"></span>
+          </button>
+        </div>
+        <button class="button swap-button" type="button" id="swap" aria-label="Swap units" title="Swap units">⇄</button>
+        <div class="field to-field">
+          <label id="to-label" for="to">To</label>
+          <button class="button unit-trigger" type="button" id="to" aria-haspopup="dialog" aria-controls="unit-picker" aria-labelledby="to-label to-symbol to-name">
+            <span class="unit-symbol" id="to-symbol"></span>
+            <span class="unit-name" id="to-name"></span>
+            <span class="chevron" aria-hidden="true"></span>
+          </button>
+        </div>
+      </div>
+      <div class="result">
+        <div class="result-reading" role="status" aria-atomic="true">
+          <output id="result" for="amount from to precision">—</output>
+          <span id="result-unit"></span>
+        </div>
+        <div class="precision-field">
+          <label for="precision">Significant digits</label>
+          <select id="precision">
+            <option value="6">6</option>
+            <option value="10" selected>10</option>
+            <option value="15">15</option>
+          </select>
+        </div>
+      </div>
+      <div class="panel-foot">
+        <p class="hint" id="input-hint"></p>
+        <p class="status" id="status" role="status"></p>
+      </div>
+      <div class="copy-fallback" id="copy-fallback" hidden>
+        <label for="copy-text" class="sr-only">Result to copy</label>
+        <input type="text" id="copy-text" readonly>
+      </div>
+    </section>
+
+    <section class="panel" aria-labelledby="equivalents-heading">
+      <div class="panel-heading"><h2 id="equivalents-heading">Other units</h2></div>
+      <div class="equivalents" id="equivalents"></div>
+      <p class="hint empty" id="empty-equivalents" hidden>Enter a valid measurement to see its equivalents.</p>
+    </section>
+  </main>
+
+  <dialog id="unit-picker" aria-labelledby="unit-picker-title">
+    <div class="panel-heading">
+      <h2 id="unit-picker-title">Choose a unit</h2>
+      <form method="dialog"><button class="button" type="submit">Close</button></form>
+    </div>
+    <div id="unit-options" class="unit-options"></div>
+  </dialog>
+</body>
+</html>

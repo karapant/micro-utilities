@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Browse micro utilities for text, data, time, measurements, and LaTeX.">
+  <meta name="theme-color" content="#f0f3f7">
+  <title>Utility Directory</title>
+  <link rel="stylesheet" href="utility-nav.css">
+  <link rel="stylesheet" href="directory.css">
+  <script src="directory.js" defer></script>
+  <script src="utility-nav.js" defer></script>
+</head>
+<body class="directory">
+  <main class="directory-shell">
+    <div class="directory-intro" id="all">
+      <h1><a href="#all">Utility directory</a></h1>
+      <nav class="category-shortcuts" aria-label="Jump to category">
+        <a href="#writing" data-theme="writing"><span class="directory-icon" style="--column:0;--row:0" aria-hidden="true"></span>Writing and text</a>
+        <a href="#data" data-theme="data"><span class="directory-icon" style="--column:0;--row:1" aria-hidden="true"></span>Data and web</a>
+        <a href="#time" data-theme="time"><span class="directory-icon" style="--column:0;--row:2" aria-hidden="true"></span>Time and units</a>
+        <a href="#latex" data-theme="latex"><span class="directory-icon" style="--column:0;--row:3" aria-hidden="true"></span>LaTeX</a>
+      </nav>
+      <div class="directory-bookmark-control" data-browser-bookmark></div>
+    </div>
+
+    <div id="directory-content">
+      <div class="directory-groups">
+        <section class="directory-group" id="writing" data-directory-group data-theme="writing" aria-labelledby="group-1">
+          <h2 id="group-1">Writing and text</h2>
+          <div class="directory-grid">
+            <article class="directory-card" data-directory-entry="markdown-editor">
+              <span class="directory-icon card-icon" style="--column:0;--row:0" aria-hidden="true"></span>
+              <h3><a href="./markdown-editor/index.html">Markdown Editor</a></h3>
+              <p>Write and preview Markdown with tables and math.</p>
+            </article>
+            <article class="directory-card" data-directory-entry="text-counter">
+              <span class="directory-icon card-icon" style="--column:1;--row:0" aria-hidden="true"></span>
+              <h3><a href="./text-counter/index.html">Text Counter</a></h3>
+              <p>Count words and characters and estimate reading time.</p>
+            </article>
+            <article class="directory-card" data-directory-entry="diff">
+              <span class="directory-icon card-icon" style="--column:2;--row:0" aria-hidden="true"></span>
+              <h3><a href="./diff/index.html">Text Diff</a></h3>
+              <p>Compare text line by line or character by character.</p>
+            </article>
+            <article class="directory-card" data-directory-entry="unicode-inspector">
+              <span class="directory-icon card-icon" style="--column:3;--row:0" aria-hidden="true"></span>
+              <h3><a href="./unicode-inspector/index.html">Unicode Inspector</a></h3>
+              <p>Find invisible characters and convert text to ASCII.</p>
+            </article>
+          </div>
+        </section>
+        <section class="directory-group" id="data" data-directory-group data-theme="data" aria-labelledby="group-2">
+          <h2 id="group-2">Data and web</h2>
+          <div class="directory-grid">
+            <article class="directory-card" data-directory-entry="csv-table-viewer">
+              <span class="directory-icon card-icon" style="--column:0;--row:1" aria-hidden="true"></span>
+              <h3><a href="./csv-table-viewer/index.html">CSV Table Viewer</a></h3>
+              <p>Search and export CSV and TSV tables.</p>
+            </article>
+            <article class="directory-card" data-directory-entry="json-beautifier-validator">
+              <span class="directory-icon card-icon" style="--column:1;--row:1" aria-hidden="true"></span>
+              <h3><a href="./json-beautifier-validator/index.html">JSON Beautifier &amp; Validator</a></h3>
+              <p>Format, validate, and explore JSON.</p>
+            </article>
+            <article class="directory-card" data-directory-entry="regex-tester">
+              <span class="directory-icon card-icon" style="--column:2;--row:1" aria-hidden="true"></span>
+              <h3><a href="./regex-tester/index.html">Regex Tester</a></h3>
+              <p>Test patterns and preview replacements.</p>
+            </article>
+            <article class="directory-card" data-directory-entry="url-parser">
+              <span class="directory-icon card-icon" style="--column:3;--row:1" aria-hidden="true"></span>
+              <h3><a href="./url-parser/index.html">URL Parser</a></h3>
+              <p>Inspect URLs and edit query parameters.</p>
+            </article>
+          </div>
+        </section>
+        <section class="directory-group" id="time" data-directory-group data-theme="time" aria-labelledby="group-3">
+          <h2 id="group-3">Time and measurements</h2>
+          <div class="directory-grid">
+            <article class="directory-card" data-directory-entry="timezone-comparison">
+              <span class="directory-icon card-icon" style="--column:0;--row:2" aria-hidden="true"></span>
+              <h3><a href="./timezone-comparison/index.html">Meeting Planner</a></h3>
+              <p>Compare local times and find meeting windows.</p>
+            </article>
+            <article class="directory-card" data-directory-entry="week-number">
+              <span class="directory-icon card-icon" style="--column:1;--row:2" aria-hidden="true"></span>
+              <h3><a href="./week-number/index.html">Week Number Calculator</a></h3>
+              <p>Find the ISO week for any date.</p>
+            </article>
+            <article class="directory-card" data-directory-entry="timestamp-converter">
+              <span class="directory-icon card-icon" style="--column:2;--row:2" aria-hidden="true"></span>
+              <h3><a href="./timestamp-converter/index.html">Timestamp Converter</a></h3>
+              <p>Convert Unix timestamps and ISO dates.</p>
+            </article>
+            <article class="directory-card" data-directory-entry="unit-converter">
+              <span class="directory-icon card-icon" style="--column:3;--row:2" aria-hidden="true"></span>
+              <h3><a href="./unit-converter/index.html">Unit Converter</a></h3>
+              <p>Convert measurements, including mixed units.</p>
+            </article>
+          </div>
+        </section>
+        <section class="directory-group" id="latex" data-directory-group data-theme="latex" aria-labelledby="group-4">
+          <h2 id="group-4">LaTeX</h2>
+          <div class="directory-grid">
+            <article class="directory-card" data-directory-entry="equationEditor">
+              <span class="directory-icon card-icon" style="--column:0;--row:3" aria-hidden="true"></span>
+              <h3><a href="./equationEditor/index.html">Formula Studio</a></h3>
+              <p>Build equations and copy their LaTeX.</p>
+            </article>
+            <article class="directory-card" data-directory-entry="tableEditor">
+              <span class="directory-icon card-icon" style="--column:1;--row:3" aria-hidden="true"></span>
+              <h3><a href="./tableEditor/index.html">Table Studio</a></h3>
+              <p>Edit and export LaTeX tables.</p>
+            </article>
+            <article class="directory-card" data-directory-entry="diagramEditor">
+              <span class="directory-icon card-icon" style="--column:2;--row:3" aria-hidden="true"></span>
+              <h3><a href="./diagramEditor/index.html">Diagram Studio</a></h3>
+              <p>Build diagrams and export TikZ.</p>
+            </article>
+          </div>
+        </section>
+      </div>
+    </div>
+    <section class="utility-workspace" id="utility-workspace" aria-labelledby="current-utility" hidden>
+      <div class="utility-workspace-heading">
+        <h2 id="current-utility" tabindex="-1"></h2>
+        <a id="open-standalone" class="standalone-link" href="./index.html" target="_blank" rel="noopener" aria-label="Open utility separately" title="Open utility separately"><span class="utility-toolbar-icon standalone-icon" aria-hidden="true"></span></a>
+      </div>
+      <div class="utility-frame-slot" id="utility-frame-slot" aria-busy="false"></div>
+      <p class="utility-loading" id="utility-loading" role="status" hidden></p>
+    </section>
+  </main>
+</body>
+</html>

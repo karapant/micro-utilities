@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Compare two texts or files and see which lines and characters changed. Your text stays in your browser.">
+  <meta name="theme-color" content="#f0f3f7">
+  <title>Text Diff</title>
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+  <script src="diff.js" defer></script>
+  <script src="app.js" defer></script>
+  <link rel="stylesheet" href="../utility-nav.css">
+  <script src="../utility-nav.js" defer></script>
+</head>
+<body>
+  <nav class="micro-nav" aria-label="Utility navigation">
+    <div class="micro-nav-inner">
+      <a href="../index.html">All utilities</a>
+      <div data-browser-bookmark></div>
+    </div>
+  </nav>
+  <header class="site-header">
+    <div class="shell header-inner">
+      <h1 class="brand"><img src="icon.svg" alt="" width="35" height="35">Text <span>Diff</span></h1>
+      <button class="button" type="button" id="example">Load example</button>
+    </div>
+  </header>
+
+  <main class="shell">
+    <section class="panel" aria-labelledby="compare-heading">
+      <div class="panel-heading">
+        <h2 id="compare-heading">Compare text</h2>
+        <div class="actions">
+          <button class="button" type="button" id="swap" disabled>Swap</button>
+          <button class="button" type="button" id="clear" disabled>Clear</button>
+        </div>
+      </div>
+      <div class="editors">
+        <div class="editor">
+          <div class="editor-heading">
+            <label for="original">Original text</label>
+            <button type="button" class="button" data-open="original" aria-label="Open original file">Open file</button>
+            <input id="original-file" type="file" hidden>
+          </div>
+          <textarea id="original" placeholder="Paste or type the original text…" spellcheck="false" autocapitalize="off" autocomplete="off"></textarea>
+          <p id="original-count" class="editor-count">0 lines</p>
+        </div>
+        <div class="editor">
+          <div class="editor-heading">
+            <label for="modified">Modified text</label>
+            <button type="button" class="button" data-open="modified" aria-label="Open modified file">Open file</button>
+            <input id="modified-file" type="file" hidden>
+          </div>
+          <textarea id="modified" placeholder="Paste or type the modified text…" spellcheck="false" autocapitalize="off" autocomplete="off"></textarea>
+          <p id="modified-count" class="editor-count">0 lines</p>
+        </div>
+      </div>
+      <div class="panel-foot">
+        <label class="checkbox"><input type="checkbox" id="ignore-whitespace"> Ignore whitespace</label>
+        <p>Your text stays in your browser.</p>
+      </div>
+      <p class="notice" id="file-notice" role="status" hidden></p>
+    </section>
+
+    <section class="panel" aria-labelledby="result-heading">
+      <div class="panel-heading result-heading">
+        <h2 id="result-heading">Differences</h2>
+        <div class="actions">
+          <fieldset class="view-options" id="view-options" disabled>
+            <legend class="sr-only">Diff view</legend>
+            <label><input class="sr-only" type="radio" name="view" value="split" checked><span>Side by side</span></label>
+            <label><input class="sr-only" type="radio" name="view" value="unified"><span>Unified</span></label>
+          </fieldset>
+          <button class="button" type="button" id="copy" disabled>Copy diff</button>
+        </div>
+      </div>
+      <div class="result-meta" id="result-meta" hidden>
+        <div class="summary" id="summary"></div>
+        <label class="checkbox"><input type="checkbox" id="changes-only"> Changes only</label>
+      </div>
+      <p class="empty" id="result-status" role="status">Enter text or open a file to compare.</p>
+      <p class="notice" id="result-note" hidden></p>
+      <div class="diff-scroll" id="diff-scroll" role="region" aria-label="Diff results" tabindex="0" hidden>
+        <table class="diff" id="diff"></table>
+      </div>
+      <p class="sr-only" id="copy-status" role="status"></p>
+    </section>
+  </main>
+</body>
+</html>

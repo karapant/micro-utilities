@@ -1,0 +1,179 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Edit tables in a spreadsheet-style grid and export LaTeX instantly.">
+  <title>Table Studio — LaTeX Table Editor</title>
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+  <script src="editor.js" defer></script>
+  <link rel="stylesheet" href="../utility-nav.css">
+  <script src="../utility-nav.js" defer></script>
+</head>
+<body>
+  <nav class="micro-nav" aria-label="Utility navigation">
+    <div class="micro-nav-inner">
+      <a href="../index.html">All utilities</a>
+      <div data-browser-bookmark></div>
+    </div>
+  </nav>
+  <header class="site-header">
+    <div class="shell header-inner">
+      <a class="brand" href="./index.html" aria-label="Table Studio"><img src="icon.svg" alt="" width="35" height="35"> Table<span>Studio</span></a>
+      <div class="actions header-actions">
+        <button class="button quiet" id="help"><span data-icon="help"></span> Shortcuts</button>
+        <button class="button" id="import"><span data-icon="upload"></span> Import data</button>
+        <button class="button primary" id="new"><span data-icon="plus"></span> New table</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="shell" aria-label="LaTeX table editor">
+    <div class="workspace">
+      <div class="stack">
+        <section class="panel" aria-labelledby="editor-heading">
+          <div class="panel-heading">
+            <div class="heading-label"><span class="tile" data-icon="grid"></span><h2 id="editor-heading">Table editor</h2></div>
+            <span class="dimensions" id="dimensions"></span>
+          </div>
+          <div class="toolbar" aria-label="Table formatting">
+            <div class="tool-group">
+              <button class="tool" data-action="undo" data-icon="undo" aria-label="Undo" title="Undo"></button>
+              <button class="tool" data-action="redo" data-icon="redo" aria-label="Redo" title="Redo"></button>
+            </div>
+            <div class="tool-group">
+              <button class="tool letter" data-action="bold" aria-label="Bold" title="Bold" aria-pressed="false"><b>B</b></button>
+              <button class="tool letter" data-action="italic" aria-label="Italic" title="Italic" aria-pressed="false"><i>I</i></button>
+              <button class="tool letter" data-action="raw" aria-label="Raw LaTeX" title="Raw LaTeX" aria-pressed="false"><span data-icon="math"></span></button>
+            </div>
+            <div class="tool-group">
+              <button class="tool" data-action="left" data-icon="left" aria-label="Align left" title="Align left" aria-pressed="false"></button>
+              <button class="tool" data-action="center" data-icon="center" aria-label="Align center" title="Align center" aria-pressed="false"></button>
+              <button class="tool" data-action="right" data-icon="right" aria-label="Align right" title="Align right" aria-pressed="false"></button>
+            </div>
+            <div class="tool-group">
+              <button class="tool" data-action="merge" data-icon="merge" aria-label="Merge cells across columns" title="Merge cells across columns"></button>
+              <button class="tool" data-action="split" data-icon="split" aria-label="Unmerge cells" title="Unmerge cells"></button>
+            </div>
+            <details class="menu" id="table-menu">
+              <summary class="tool" aria-label="Table actions" title="Table actions"><span data-icon="more"></span></summary>
+              <div class="menu-items">
+                <button data-action="insert-row">Insert row below</button>
+                <button data-action="insert-column">Insert column right</button>
+                <button data-action="clear">Clear selected cells</button>
+                <button data-action="example">Load example</button>
+              </div>
+            </details>
+          </div>
+
+          <div class="grid-area">
+            <div class="grid-scroll"><table id="grid" role="grid" aria-label="Editable table" aria-multiselectable="true"></table></div>
+            <div class="grid-actions">
+              <div class="grid-action-group" role="group" aria-label="Rows">
+                <button class="button small" data-action="add-row"><span data-icon="addRow"></span> Add row</button>
+                <button class="button small remove" data-action="remove-row"><span data-icon="removeRow"></span> <span data-remove-label>Remove row</span></button>
+              </div>
+              <div class="grid-action-group" role="group" aria-label="Columns">
+                <button class="button small" data-action="add-column"><span data-icon="addColumn"></span> Add column</button>
+                <button class="button small remove" data-action="remove-column"><span data-icon="removeColumn"></span> <span data-remove-label>Remove column</span></button>
+              </div>
+            </div>
+          </div>
+          <div class="panel-foot"><span data-icon="keyboard"></span><span class="desktop-hint">Type to edit. Drag across cells to select a range.</span><span class="touch-hint">Tap a selected cell to edit.</span><code id="selection" class="selection"></code></div>
+        </section>
+
+        <section class="panel settings" aria-labelledby="settings-heading">
+          <div class="panel-heading"><div class="heading-label"><span class="tile" data-icon="sliders"></span><h2 id="settings-heading">Table settings</h2></div></div>
+          <div class="settings-body">
+            <fieldset class="style-field">
+              <legend>Table style <span id="extra-style" hidden></span></legend>
+              <div id="styles" class="style-options">
+                <button type="button" class="style-option more-styles" id="more-styles-button" aria-expanded="false" aria-controls="more-styles">
+                  <span class="more-style-sample" data-icon="more"></span>
+                  <span>More styles</span>
+                </button>
+                <div id="more-styles" class="style-gallery" role="group" aria-label="More table styles" hidden></div>
+              </div>
+            </fieldset>
+            <div class="fields">
+              <label>Caption<input data-setting="caption" placeholder="Optional caption"></label>
+              <label>Label<input data-setting="label" placeholder="tab:results" spellcheck="false"></label>
+            </div>
+            <div class="checks">
+              <label><input type="checkbox" data-setting="header"> First row is a header</label>
+              <label><input type="checkbox" data-setting="floating"> Wrap in table environment</label>
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <section class="panel output" aria-labelledby="output-heading">
+        <div class="panel-heading">
+          <div class="heading-label"><span class="tile" data-icon="code"></span><h2 id="output-heading">LaTeX output</h2></div>
+          <button class="button small copy" id="copy"><span data-icon="copy"></span> <span id="copy-label">Copy LaTeX</span></button>
+        </div>
+        <div class="output-body">
+          <div class="codebox">
+            <div class="code-heading"><span><span data-icon="file"></span> table.tex</span><button class="tool" id="download" data-icon="download" aria-label="Download .tex" title="Download .tex"></button></div>
+            <pre id="code-scroll" aria-label="Generated LaTeX" tabindex="0"><code id="code"></code></pre>
+          </div>
+          <div class="export-options">
+            <label><input type="checkbox" data-setting="document"> Complete document</label>
+            <code id="packages"></code>
+          </div>
+          <section class="preview" aria-labelledby="preview-heading">
+            <div class="preview-heading"><h3 id="preview-heading">Live preview</h3><span id="preview-note" hidden>Raw LaTeX shown as source</span></div>
+            <div class="paper" id="preview"></div>
+          </section>
+        </div>
+      </section>
+    </div>
+    <footer><span><span class="save-dot"></span> <span id="save-status">Saved in this browser</span></span></footer>
+  </main>
+
+  <p id="status" role="status" class="sr-only"></p>
+
+  <dialog id="new-dialog" aria-labelledby="new-heading">
+    <form id="new-form">
+      <h2 id="new-heading">New table</h2>
+      <p>You can undo this to restore your current table.</p>
+      <div class="fields">
+        <label>Rows<input name="rows" type="number" min="1" max="200" value="4" required autofocus></label>
+        <label>Columns<input name="columns" type="number" min="1" max="30" value="4" required></label>
+      </div>
+      <div class="actions dialog-actions"><button class="button" type="button" data-close>Cancel</button><button class="button primary">Create table</button></div>
+    </form>
+  </dialog>
+
+  <dialog id="import-dialog" aria-labelledby="import-heading">
+    <form id="import-form">
+      <h2 id="import-heading">Import data</h2>
+      <p>Paste cells from a spreadsheet, or open a CSV or TSV file.</p>
+      <label for="import-text">Table data</label>
+      <textarea id="import-text" rows="6" placeholder="Name,Score&#10;Ada,92" autofocus></textarea>
+      <div class="fields">
+        <label>Separator<select id="separator"><option value="auto">Detect automatically</option><option value=",">Comma</option><option value="tab">Tab</option><option value=";">Semicolon</option></select></label>
+        <label>Open file<input id="import-file" type="file" accept=".csv,.tsv,.txt,text/csv,text/tab-separated-values,text/plain"></label>
+      </div>
+      <p class="error" id="import-error" role="alert" hidden></p>
+      <div class="actions dialog-actions"><button class="button" type="button" data-close>Cancel</button><button class="button primary">Import table</button></div>
+    </form>
+  </dialog>
+
+  <dialog id="help-dialog" aria-labelledby="help-heading">
+    <div>
+      <h2 id="help-heading">Keyboard shortcuts</h2>
+      <dl class="shortcuts">
+        <div><dt>Move between cells</dt><dd><kbd>Tab</kbd> / <kbd>↑ ↓ ← →</kbd></dd></div>
+        <div><dt>Select a range</dt><dd>Drag or <kbd>Shift</kbd> + arrow</dd></div>
+        <div><dt>Edit selected cell</dt><dd><kbd>Enter</kbd> or double-click</dd></div>
+        <div><dt>Clear selected cells</dt><dd><kbd>Delete</kbd></dd></div>
+        <div><dt>Copy or paste cells</dt><dd><kbd>Ctrl / ⌘</kbd> + <kbd>C / V</kbd></dd></div>
+        <div><dt>Undo or redo</dt><dd><kbd>Ctrl / ⌘</kbd> + <kbd>Z / Shift Z</kbd></dd></div>
+      </dl>
+      <div class="actions dialog-actions"><button class="button primary" data-close autofocus>Done</button></div>
+    </div>
+  </dialog>
+</body>
+</html>

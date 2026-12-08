@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Read CSV files as searchable tables and export to Excel, LaTeX, Markdown, ASCII, TSV, or JSON.">
+  <meta name="theme-color" content="#f5f7f3">
+  <title>CSV Table Viewer</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="vendor/jszip.min.js" defer></script>
+  <script src="formats.js" defer></script>
+  <script src="xlsx.js" defer></script>
+  <script src="app.js" defer></script>
+  <link rel="stylesheet" href="../utility-nav.css">
+  <script src="../utility-nav.js" defer></script>
+</head>
+<body>
+  <nav class="micro-nav" aria-label="Utility navigation">
+    <div class="micro-nav-inner">
+      <a href="../index.html">All utilities</a>
+      <div data-browser-bookmark></div>
+    </div>
+  </nav>
+  <header class="site-header">
+    <div class="shell header-inner">
+      <h1 class="brand"><span class="brand-mark" aria-hidden="true">▦</span> CSV Table Viewer</h1>
+      <button class="button" type="button" id="example">Load example</button>
+    </div>
+  </header>
+
+  <main class="shell">
+    <section class="panel" aria-labelledby="import-heading">
+      <div class="panel-heading">
+        <h2 id="import-heading">Import data</h2>
+        <div class="actions">
+          <label class="setting">Delimiter
+            <select id="delimiter">
+              <option value="auto">Auto-detect</option>
+              <option value=",">Comma</option>
+              <option value="tab">Tab</option>
+              <option value=";">Semicolon</option>
+              <option value="|">Pipe</option>
+            </select>
+          </label>
+          <label class="checkbox"><input type="checkbox" id="headers" checked> First row is a header</label>
+        </div>
+      </div>
+      <div class="import-body">
+        <div class="drop-area" id="drop-area">
+          <span class="file-mark" aria-hidden="true">⇧</span>
+          <div class="drop-copy"><strong>Drop a CSV or TSV file</strong><span>Files stay in your browser.</span></div>
+          <button class="button primary" type="button" id="open">Open file</button>
+          <input type="file" id="file" accept=".csv,.tsv,.txt,text/csv,text/tab-separated-values,text/plain" hidden>
+        </div>
+        <details id="paste-panel">
+          <summary>Paste CSV or TSV</summary>
+          <label class="sr-only" for="source">CSV or TSV text</label>
+          <textarea id="source" rows="5" spellcheck="false" placeholder="Item,Quantity&#10;Notebook,12"></textarea>
+          <button class="button primary" type="button" id="import-paste">View pasted data</button>
+        </details>
+        <p class="message" id="import-message" role="status" hidden></p>
+      </div>
+    </section>
+
+    <section class="panel" aria-labelledby="preview-heading">
+      <div class="panel-heading">
+        <div>
+          <h2 id="preview-heading">Table preview</h2>
+          <p class="meta" id="table-meta" hidden></p>
+        </div>
+        <div class="actions">
+          <label class="sr-only" for="search">Filter rows</label>
+          <input type="search" id="search" placeholder="Filter rows…" disabled>
+          <label class="sr-only" for="format">Export format</label>
+          <select id="format" disabled>
+            <option value="xlsx">Excel (.xlsx)</option>
+            <option value="latex">LaTeX (.tex)</option>
+            <option value="markdown">Markdown (.md)</option>
+            <option value="ascii">ASCII art (.txt)</option>
+            <option value="tsv">TSV (.tsv)</option>
+            <option value="json">JSON (.json)</option>
+          </select>
+          <button class="button" type="button" id="copy" disabled>Copy</button>
+          <button class="button primary" type="button" id="download" disabled>Download</button>
+        </div>
+      </div>
+      <div class="empty" id="empty">Open a file or paste data to see your table.</div>
+      <div class="table-wrap" id="table-wrap" role="region" aria-label="CSV table" tabindex="0" hidden>
+        <table aria-labelledby="preview-heading" id="table"></table>
+      </div>
+      <div class="panel-foot" id="table-foot" hidden>
+        <span id="row-range" role="status"></span>
+        <div class="actions" id="pagination" hidden>
+          <button class="button" type="button" id="previous">Previous</button>
+          <span id="page-number"></span>
+          <button class="button" type="button" id="next">Next</button>
+        </div>
+      </div>
+      <p class="message export-message" id="export-message" role="status" hidden></p>
+    </section>
+  </main>
+</body>
+</html>

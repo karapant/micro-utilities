@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Test JavaScript regular expressions and preview replacements in your browser.">
+  <meta name="theme-color" content="#f0f3f7">
+  <title>Regex Tester</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="engine.js" defer></script>
+  <script src="app.js" defer></script>
+  <link rel="stylesheet" href="../utility-nav.css">
+  <script src="../utility-nav.js" defer></script>
+</head>
+<body>
+  <nav class="micro-nav" aria-label="Utility navigation">
+    <div class="micro-nav-inner">
+      <a href="../index.html">All utilities</a>
+      <div data-browser-bookmark></div>
+    </div>
+  </nav>
+  <header class="site-header">
+    <div class="shell header-inner">
+      <h1 class="brand"><span class="brand-icon" aria-hidden="true">.*</span><span>Regex <strong>Tester</strong></span></h1>
+      <button class="button" type="button" id="example">Load example</button>
+    </div>
+  </header>
+
+  <main class="shell">
+    <section class="panel" aria-labelledby="workspace">
+      <div class="panel-heading">
+        <h2 id="workspace">Test a JavaScript pattern</h2>
+        <button class="button" id="clear" type="button" disabled>Clear</button>
+      </div>
+      <div class="stack">
+        <div class="regex-settings">
+          <div class="field">
+            <label for="pattern">Pattern</label>
+            <input id="pattern" type="text" placeholder="e.g. (?&lt;word&gt;\w+)" spellcheck="false" autocomplete="off" autocapitalize="off">
+          </div>
+          <div class="field">
+            <label for="flags">Flags</label>
+            <input id="flags" type="text" value="g" spellcheck="false" autocomplete="off" autocapitalize="off" aria-describedby="flag-hint">
+          </div>
+        </div>
+        <div class="flag-actions" role="group" aria-label="Common regex flags">
+          <button type="button" class="button flag" data-flag="g" aria-pressed="true"><code>g</code> Global</button>
+          <button type="button" class="button flag" data-flag="i" aria-pressed="false"><code>i</code> Ignore case</button>
+          <button type="button" class="button flag" data-flag="m" aria-pressed="false"><code>m</code> Multiline</button>
+          <button type="button" class="button flag" data-flag="s" aria-pressed="false"><code>s</code> Dot all</button>
+          <button type="button" class="button flag" data-flag="u" aria-pressed="false"><code>u</code> Unicode</button>
+        </div>
+        <p class="hint" id="flag-hint">Paste a JavaScript literal like <code>/pattern/gi</code> into Pattern to fill both fields.</p>
+      </div>
+      <div class="editors">
+        <div class="editor">
+          <div class="editor-heading"><label for="source">Test text</label></div>
+          <textarea id="source" placeholder="Paste or type test text…" spellcheck="false" autocapitalize="off"></textarea>
+        </div>
+        <div class="editor">
+          <div class="editor-heading match-heading">
+            <span id="matches-label" class="field-label">Highlighted matches</span>
+            <div class="actions match-nav" role="group" aria-label="Match navigation">
+              <button class="button" id="previous" type="button" title="Previous match" aria-label="Previous match" disabled>‹</button>
+              <span class="hint" id="match-position" role="status">0 / 0</span>
+              <button class="button" id="next" type="button" title="Next match" aria-label="Next match" disabled>›</button>
+            </div>
+          </div>
+          <div id="highlight" class="output regex-results" role="region" aria-labelledby="matches-label" tabindex="0" data-placeholder="Matches appear here…"></div>
+        </div>
+      </div>
+      <div class="panel-foot">
+        <p>Your text stays in your browser.</p>
+        <p class="status" id="status" role="status">Enter a pattern to begin.</p>
+      </div>
+    </section>
+
+    <section class="panel" aria-labelledby="details-heading" id="details" hidden>
+      <div class="panel-heading"><h2 id="details-heading">Matches and capture groups</h2></div>
+      <div class="stack"><ol class="matches" id="matches"></ol></div>
+    </section>
+
+    <section class="panel" aria-labelledby="replacement-heading">
+      <div class="panel-heading">
+        <h2 id="replacement-heading">Replace text</h2>
+        <div class="actions">
+          <button class="button" id="use-result" type="button" disabled>Use as test text</button>
+          <button class="button" id="copy" type="button" disabled>Copy result</button>
+        </div>
+      </div>
+      <div class="stack">
+        <div class="field">
+          <label for="replacement">Replacement</label>
+          <textarea id="replacement" class="replacement-input" spellcheck="false" autocomplete="off" autocapitalize="off" aria-describedby="replacement-hint"></textarea>
+          <p class="hint" id="replacement-hint">Use <code>$&amp;</code>, <code>$1</code>, or <code>$&lt;name&gt;</code> to reuse matches. Leave blank to remove them.</p>
+        </div>
+        <div class="field">
+          <label for="result">Replacement preview</label>
+          <textarea id="result" class="replacement-output" readonly placeholder="Replaced text appears here…"></textarea>
+        </div>
+        <p class="status" id="replacement-status" role="status" hidden></p>
+      </div>
+    </section>
+  </main>
+</body>
+</html>

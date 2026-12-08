@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Beautify, minify, validate, and explore JSON in your browser.">
+  <meta name="theme-color" content="#f0f3f7">
+  <title>JSON Beautifier &amp; Validator</title>
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+  <script src="json.js" defer></script>
+  <script src="app.js" defer></script>
+  <link rel="stylesheet" href="../utility-nav.css">
+  <script src="../utility-nav.js" defer></script>
+</head>
+<body>
+  <nav class="micro-nav" aria-label="Utility navigation">
+    <div class="micro-nav-inner">
+      <a href="../index.html">All utilities</a>
+      <div data-browser-bookmark></div>
+    </div>
+  </nav>
+  <header class="site-header">
+    <div class="shell header-inner">
+      <h1 class="brand"><img src="icon.svg" alt="" width="35" height="35"><span>JSON <strong>Beautifier &amp; Validator</strong></span></h1>
+      <button class="button" type="button" id="example">Load example</button>
+    </div>
+  </header>
+
+  <main class="shell">
+    <section class="panel" aria-labelledby="workspace-heading">
+      <div class="panel-heading">
+        <h2 id="workspace-heading">Format JSON</h2>
+        <div class="actions">
+          <label class="indent">Indent
+            <select id="indent">
+              <option value="2">2 spaces</option>
+              <option value="4">4 spaces</option>
+              <option value="tab">Tab</option>
+            </select>
+          </label>
+          <button class="button primary" type="button" id="beautify" disabled>Beautify</button>
+          <button class="button" type="button" id="minify" disabled>Minify</button>
+        </div>
+      </div>
+
+      <div class="editors">
+        <div class="editor">
+          <div class="editor-heading">
+            <label for="source">Input JSON</label>
+            <div class="actions">
+              <button class="button" type="button" id="open-file">Open file</button>
+              <button class="button" type="button" id="clear" disabled>Clear</button>
+              <input id="file" type="file" accept=".json,.txt,application/json,text/plain" hidden>
+            </div>
+          </div>
+          <textarea id="source" placeholder="Paste or type JSON…" spellcheck="false" autocapitalize="off" autocomplete="off" wrap="off" aria-describedby="validation"></textarea>
+          <div class="validation" id="validation" role="status" aria-atomic="true">
+            <p id="validation-message">Enter JSON to validate.</p>
+            <code class="error-excerpt" id="error-excerpt" aria-hidden="true" hidden></code>
+            <p id="suggestion" hidden></p>
+          </div>
+        </div>
+
+        <div class="editor">
+          <div class="editor-heading">
+            <label for="output" id="output-label">Output JSON</label>
+            <fieldset class="view-options" id="view-options">
+              <legend class="sr-only">Output view</legend>
+              <label><input class="sr-only" type="radio" name="view" value="text" checked><span>Text</span></label>
+              <label><input class="sr-only" type="radio" name="view" value="tree"><span>Tree</span></label>
+            </fieldset>
+          </div>
+          <textarea id="output" placeholder="Formatted JSON appears here…" readonly spellcheck="false" wrap="off"></textarea>
+          <div class="tree" id="tree" role="region" aria-labelledby="output-label" tabindex="0" hidden></div>
+          <div class="output-actions">
+            <div class="actions">
+              <button class="button" type="button" id="copy" disabled>Copy JSON</button>
+              <button class="button" type="button" id="download" disabled>Download</button>
+            </div>
+            <p id="output-status" role="status"></p>
+          </div>
+        </div>
+      </div>
+
+      <div class="panel-foot">
+        <p>Your JSON stays in your browser.</p>
+      </div>
+    </section>
+  </main>
+</body>
+</html>

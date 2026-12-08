@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Build flowcharts and diagrams visually and export TikZ.">
+  <title>Diagram Studio — TikZ Diagram Builder</title>
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+  <script src="editor.js" defer></script>
+  <link rel="stylesheet" href="../utility-nav.css">
+  <script src="../utility-nav.js" defer></script>
+</head>
+<body>
+  <nav class="micro-nav" aria-label="Utility navigation">
+    <div class="micro-nav-inner">
+      <a href="../index.html">All utilities</a>
+      <div data-browser-bookmark></div>
+    </div>
+  </nav>
+  <header class="site-header">
+    <div class="shell header-inner">
+      <a class="brand" href="./index.html" aria-label="Diagram Studio"><img src="icon.svg" alt="" width="35" height="35"> Diagram<span>Studio</span></a>
+      <div class="actions">
+        <button class="button" id="help"><span data-icon="help"></span> Shortcuts</button>
+        <details id="examples" class="examples">
+          <summary class="button"><span data-icon="layers"></span> Examples <span data-icon="chevron"></span></summary>
+          <div class="examples-menu">
+            <button type="button" data-example="flow">Decision flow</button>
+            <button type="button" data-example="cycle">Review cycle</button>
+            <button type="button" data-example="fsm">Finite-state machine</button>
+          </div>
+        </details>
+        <button class="button primary" id="new"><span data-icon="plus"></span> New diagram</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="shell">
+    <div class="workspace">
+      <section class="panel board" aria-labelledby="canvas-heading">
+        <div class="panel-heading">
+          <div class="heading-label"><span class="tile" data-icon="diagram"></span><h1 id="canvas-heading">TikZ diagram builder</h1></div>
+          <div class="actions">
+            <button class="icon-button" id="undo" data-icon="undo" aria-label="Undo" title="Undo"></button>
+            <button class="icon-button" id="redo" data-icon="redo" aria-label="Redo" title="Redo"></button>
+            <button class="icon-button delete" id="remove" data-icon="trash" aria-label="Delete selection" title="Delete selection"></button>
+          </div>
+        </div>
+
+        <div class="toolbar" role="group" aria-label="Canvas tools">
+          <div class="tool-group" role="group" aria-label="Interaction tools">
+            <button class="tool" data-mode="select" aria-pressed="true" title="Select and move (V)"><span data-icon="cursor"></span> Select</button>
+            <button class="tool" data-mode="connect" aria-pressed="false" title="Connect two nodes (C)"><span data-icon="arrow"></span> Connect</button>
+            <button class="tool" data-mode="pan" aria-pressed="false" title="Pan the canvas (H)"><span data-icon="hand"></span><span class="word">Pan</span></button>
+          </div>
+          <div class="connector-tool">
+            <label for="connector-path">Connector path</label>
+            <select id="connector-path" title="Change the selected connector or choose a path for the next one"></select>
+          </div>
+          <div class="tool-group shapes" role="group" aria-label="Shapes">
+            <button class="tool shape" data-shape="process" draggable="true" title="Add or drag a process"><span data-icon="process"></span> Process</button>
+            <button class="tool shape" data-shape="decision" draggable="true" title="Add or drag a decision"><span data-icon="decision"></span> Decision</button>
+            <button class="tool shape" data-shape="terminal" draggable="true" title="Add or drag a start or end node"><span data-icon="terminal"></span> Start / end</button>
+            <button class="tool shape" data-shape="data" draggable="true" title="Add or drag an input or output node"><span data-icon="data"></span> Input / output</button>
+            <button class="tool shape" data-shape="text" draggable="true" title="Add or drag a text label"><span data-icon="text"></span> Text</button>
+          </div>
+          <div class="tool-group shapes states" role="group" aria-label="State machine shapes">
+            <button class="tool shape" data-shape="initial" draggable="true" title="Add or drag an initial marker"><span data-icon="initial"></span> Initial</button>
+            <button class="tool shape" data-shape="state" draggable="true" title="Add or drag a state"><span data-icon="state"></span> State</button>
+            <button class="tool shape" data-shape="final" draggable="true" title="Add or drag an accepting state"><span data-icon="final"></span> Accepting</button>
+          </div>
+        </div>
+
+        <div class="canvas-wrap">
+          <svg id="canvas" class="canvas" viewBox="0 0 760 510" tabindex="0" aria-label="Diagram canvas">
+            <defs>
+              <pattern id="grid-pattern" width="12" height="12" patternUnits="userSpaceOnUse"><circle cx=".75" cy=".75" r=".75" fill="#c2d0e0"></circle></pattern>
+              <marker id="arrow-tip" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M1 1l8 4-8 4z" fill="#62748a"></path></marker>
+              <marker id="arrow-selected" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M1 1l8 4-8 4z" fill="#215f9e"></path></marker>
+            </defs>
+            <rect id="grid-surface" fill="url(#grid-pattern)" aria-hidden="true"></rect>
+            <g id="links"></g>
+            <g id="nodes"></g>
+            <g id="resize-handles" aria-hidden="true"></g>
+            <rect id="marquee" class="marquee" visibility="hidden" aria-hidden="true"></rect>
+          </svg>
+          <p id="empty" class="empty" hidden>Add a shape to start your diagram.</p>
+          <div class="canvas-controls" aria-label="Zoom controls">
+            <button class="icon-button" id="zoom-out" data-icon="minus" aria-label="Zoom out" title="Zoom out"></button>
+            <output id="zoom-level">100%</output>
+            <button class="icon-button" id="zoom-in" data-icon="plus" aria-label="Zoom in" title="Zoom in"></button>
+            <button class="icon-button fit" id="fit" data-icon="fit" aria-label="Fit diagram" title="Fit diagram"></button>
+          </div>
+        </div>
+        <div class="board-foot">
+          <span id="canvas-hint">Drag across empty canvas space to select multiple elements.</span>
+          <label><input type="checkbox" id="snap" checked> Snap to grid</label>
+        </div>
+      </section>
+
+      <aside class="sidebar" aria-label="Diagram properties and output">
+        <section class="panel inspector" aria-labelledby="properties-heading">
+          <div class="panel-heading"><div class="heading-label"><span class="tile" data-icon="sliders"></span><h2 id="properties-heading">Properties</h2></div><span class="kind" id="selection-kind"></span></div>
+          <div id="properties" class="properties"></div>
+        </section>
+
+        <section class="panel output" aria-labelledby="output-heading">
+          <div class="panel-heading">
+            <div class="heading-label"><span class="tile" data-icon="code"></span><h2 id="output-heading">TikZ output</h2></div>
+            <button class="button small primary" id="copy"><span data-icon="copy"></span> <span id="copy-text">Copy TikZ</span></button>
+          </div>
+          <div class="output-body">
+            <div class="codebox">
+              <div class="code-heading"><span><span data-icon="file"></span> diagram.tex</span><button class="icon-button" id="download" data-icon="download" aria-label="Download .tex" title="Download .tex"></button></div>
+              <pre tabindex="0" aria-label="Generated TikZ"><code id="code"></code></pre>
+            </div>
+            <label class="standalone"><input type="checkbox" id="standalone"> Complete LaTeX document</label>
+          </div>
+        </section>
+      </aside>
+    </div>
+    <footer><span class="save-dot"></span><span id="save-status">Saved in this browser</span></footer>
+  </main>
+
+  <p class="sr-only" role="status" id="status"></p>
+  <dialog id="help-dialog" aria-labelledby="help-heading">
+    <h2 id="help-heading">Keyboard shortcuts</h2>
+    <dl class="shortcuts">
+      <div><dt>Select and move</dt><dd><kbd>V</kbd> / arrow keys</dd></div>
+      <div><dt>Select multiple elements</dt><dd>Drag from empty canvas space</dd></div>
+      <div><dt>Connect nodes</dt><dd><kbd>C</kbd>, then select two nodes</dd></div>
+      <div><dt>Pan</dt><dd><kbd>H</kbd> or <kbd>Space</kbd> + drag</dd></div>
+      <div><dt>Edit selected item</dt><dd><kbd>Enter</kbd></dd></div>
+      <div><dt>Delete selected item</dt><dd><kbd>Delete</kbd></dd></div>
+      <div><dt>Cancel or deselect</dt><dd><kbd>Esc</kbd></dd></div>
+      <div><dt>Undo or redo</dt><dd><kbd>Ctrl / ⌘</kbd> + <kbd>Z / Shift Z</kbd></dd></div>
+    </dl>
+    <form method="dialog" class="actions dialog-actions"><button class="button primary" autofocus>Done</button></form>
+  </dialog>
+</body>
+</html>

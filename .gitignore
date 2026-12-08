@@ -1,0 +1,15 @@
+# OS metadata
+.DS_Store
+Thumbs.db
+
+# Editor files
+*.swp
+*.swo
+*~
+
+# Local dependencies and configuration
+node_modules/
+.env
+.env.*
+!.env.example
+*.log

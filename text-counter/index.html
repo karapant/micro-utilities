@@ -1,0 +1,345 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Count words, characters, sentences, and more as you type or paste, and estimate reading time. Your text stays in your browser.">
+  <meta name="theme-color" content="#f0f3f7">
+  <title>Text Counter</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --bg: #f0f3f7;
+      --surface: #fff;
+      --ink: #172334;
+      --muted: #4d5b6d;
+      --line: #d9e1eb;
+      --accent: #214d80;
+      --soft: #eaf1f8;
+      --mono: ui-monospace, "SFMono-Regular", Consolas, monospace;
+      font: 1rem/1.5 system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+
+    * { box-sizing: border-box; }
+    body { margin: 0; background: var(--bg); color: var(--ink); }
+    h1, h2, p { margin: 0; }
+    button, textarea { font: inherit; }
+    :focus-visible { outline: 2px solid #39638e; outline-offset: 3px; }
+
+    .shell { width: min(1120px, calc(100% - 64px)); margin-inline: auto; }
+    .site-header { border-bottom: 1px solid var(--line); background: var(--surface); }
+    .header-inner { min-height: 68px; display: flex; align-items: center; }
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      font-size: 1.125rem;
+      font-weight: 700;
+      letter-spacing: -.025em;
+    }
+    .brand-name { color: var(--accent); margin-left: .24em; }
+    .brand-mark {
+      display: grid;
+      place-items: center;
+      width: 35px;
+      height: 35px;
+      margin-right: 10px;
+      border-radius: 6px;
+      color: white;
+      background: var(--accent);
+      font: 600 1.25rem/1 var(--mono);
+    }
+
+    main { padding-block: 22px 32px; }
+    .workspace {
+      display: grid;
+      grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr);
+      align-items: start;
+      gap: 20px;
+    }
+    .panel {
+      min-width: 0;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      box-shadow: 0 2px 6px #142b4909;
+    }
+    .panel-heading {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      min-height: 54px;
+      padding: 8px 20px;
+      border-bottom: 1px solid var(--line);
+    }
+    h2 { font-size: 1rem; font-weight: 730; letter-spacing: -.02em; }
+    .button {
+      min-height: 35px;
+      padding: 6px 12px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: var(--surface);
+      color: #314259;
+      font-size: .875rem;
+      font-weight: 650;
+      cursor: pointer;
+    }
+    .button:enabled:hover { background: var(--soft); border-color: #9bb6d2; }
+    .button:disabled { opacity: .43; cursor: default; }
+    .editor-body { padding: 16px 19px 18px; }
+    textarea {
+      display: block;
+      width: 100%;
+      height: clamp(18rem, 49vh, 32rem);
+      padding: 12px 14px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: #f8fafc;
+      color: var(--ink);
+      resize: vertical;
+    }
+    textarea::placeholder { color: var(--muted); }
+    .panel-foot {
+      padding: 11px 20px;
+      border-top: 1px solid var(--line);
+      color: var(--muted);
+      font-size: .875rem;
+    }
+
+    .counts {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+      margin: 0;
+      padding: 16px 19px 18px;
+    }
+    .metric {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 4px;
+      padding: 10px 12px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: #f8fafc;
+    }
+    .metric.primary { background: var(--soft); border-color: #c8d8e9; }
+    .metric.wide { grid-column: 1 / -1; }
+    .metric dt { color: var(--muted); font-size: .875rem; font-weight: 650; }
+    .metric dd {
+      margin: 0;
+      color: var(--accent);
+      font: 600 1.375rem/1.3 var(--mono);
+      overflow-wrap: anywhere;
+    }
+    .more-stats { border-top: 1px solid var(--line); }
+    .more-stats summary {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      min-height: 44px;
+      padding: 8px 20px;
+      border-radius: 0 0 9px 9px;
+      color: var(--accent);
+      font-size: .875rem;
+      font-weight: 650;
+      list-style: none;
+      cursor: pointer;
+    }
+    .more-stats summary::-webkit-details-marker { display: none; }
+    .more-stats summary:hover { background: var(--soft); }
+    .more-stats summary:focus-visible { outline-offset: -3px; }
+    .more-stats[open] summary { border-radius: 0; border-bottom: 1px solid var(--line); }
+    .more-stats .minus, .more-stats[open] .plus { display: none; }
+    .more-stats[open] .minus { display: inline; }
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip-path: inset(50%);
+      white-space: nowrap;
+    }
+
+    @media (max-width: 1000px) { .shell { width: calc(100% - 48px); } }
+    @media (max-width: 830px) { .workspace { grid-template-columns: minmax(0, 1fr); } }
+    @media (max-width: 530px) {
+      .shell { width: calc(100% - 28px); }
+      main { padding-top: 14px; }
+      .workspace { gap: 14px; }
+      .panel-heading, .panel-foot, .editor-body, .counts, .more-stats summary { padding-inline: 12px; }
+      textarea { height: 11rem; }
+    }
+  </style>
+  <link rel="stylesheet" href="../utility-nav.css">
+  <script src="../utility-nav.js" defer></script>
+</head>
+<body>
+  <nav class="micro-nav" aria-label="Utility navigation">
+    <div class="micro-nav-inner">
+      <a href="../index.html">All utilities</a>
+      <div data-browser-bookmark></div>
+    </div>
+  </nav>
+  <header class="site-header">
+    <div class="shell header-inner">
+      <h1 class="brand"><span class="brand-mark" aria-hidden="true">T</span>Text <span class="brand-name">Counter</span></h1>
+    </div>
+  </header>
+  <main class="shell">
+    <div class="workspace">
+      <section class="panel" aria-labelledby="editor-heading">
+        <div class="panel-heading">
+          <h2 id="editor-heading"><label for="text">Your text</label></h2>
+          <button type="button" class="button" id="clear" disabled>Clear</button>
+        </div>
+        <div class="editor-body">
+          <textarea id="text" placeholder="Paste or type your text here…"></textarea>
+        </div>
+        <p class="panel-foot">Your text stays in your browser.</p>
+      </section>
+
+      <section class="panel" aria-labelledby="counts-heading">
+        <div class="panel-heading"><h2 id="counts-heading">Live counts</h2></div>
+        <dl class="counts">
+          <div class="metric primary"><dt>Words</dt><dd id="words">0</dd></div>
+          <div class="metric"><dt>Characters</dt><dd id="characters">0</dd></div>
+          <div class="metric"><dt>Sentences</dt><dd id="sentences">0</dd></div>
+          <div class="metric"><dt>Paragraphs</dt><dd id="paragraphs">0</dd></div>
+        </dl>
+        <details class="more-stats">
+          <summary>
+            More stats
+            <span aria-hidden="true"><span class="plus">+</span><span class="minus">−</span></span>
+          </summary>
+          <dl class="counts">
+            <div class="metric"><dt>Unique words</dt><dd id="uniqueWords">0</dd></div>
+            <div class="metric"><dt>Characters without whitespace</dt><dd id="charactersNoWhitespace">0</dd></div>
+            <div class="metric"><dt>Line breaks</dt><dd id="lineBreaks">0</dd></div>
+            <div class="metric"><dt>Nonblank lines</dt><dd id="nonblankLines">0</dd></div>
+            <div class="metric wide"><dt>Estimated reading time</dt><dd id="readingTime">0 min</dd></div>
+          </dl>
+          <p class="panel-foot">Reading time assumes 200 words per minute.</p>
+        </details>
+        <p class="sr-only" id="announcement" role="status"></p>
+      </section>
+    </div>
+  </main>
+  <script>
+    const input = document.querySelector('#text');
+    const clear = document.querySelector('#clear');
+    const announcement = document.querySelector('#announcement');
+    const totals = document.querySelectorAll('.metric dd');
+    const formatter = new Intl.NumberFormat();
+    const readingSpeed = 200;
+
+    function createSegmenter(granularity) {
+      return typeof Intl.Segmenter === 'function'
+        ? new Intl.Segmenter(undefined, { granularity })
+        : null;
+    }
+
+    const wordSegmenter = createSegmenter('word');
+    const characterSegmenter = createSegmenter('grapheme');
+    const sentenceSegmenter = createSegmenter('sentence');
+
+    function countWords(text) {
+      let words = 0;
+      const unique = new Set();
+
+      function recordWord(word) {
+        words++;
+        unique.add(word.toLowerCase().replace(/’/g, "'").normalize());
+      }
+
+      if (wordSegmenter) {
+        for (const word of wordSegmenter.segment(text)) {
+          if (word.isWordLike) recordWord(word.segment);
+        }
+      } else {
+        for (const [word] of text.matchAll(/[\p{L}\p{N}\p{M}]+(?:['’][\p{L}\p{N}\p{M}]+)*/gu)) {
+          recordWord(word);
+        }
+      }
+      return { words, uniqueWords: unique.size };
+    }
+
+    function countCharacters(text) {
+      if (!characterSegmenter) {
+        return {
+          characters: Array.from(text).length,
+          charactersNoWhitespace: Array.from(text.replace(/\s/gu, '')).length,
+        };
+      }
+
+      let characters = 0;
+      let charactersNoWhitespace = 0;
+      for (const { segment } of characterSegmenter.segment(text)) {
+        characters++;
+        if (/\S/u.test(segment)) charactersNoWhitespace++;
+      }
+      return { characters, charactersNoWhitespace };
+    }
+
+    function countSentences(text) {
+      const hasText = /[\p{L}\p{N}]/u;
+      if (!sentenceSegmenter) {
+        return text.split(/(?:[.!?…]+["'”’)\]]*(?=\s|$)|[。！？؟]+|[\n\u2028\u2029]+)/u)
+          .filter(sentence => hasText.test(sentence)).length;
+      }
+
+      let sentences = 0;
+      for (const { segment } of sentenceSegmenter.segment(text)) {
+        if (hasText.test(segment)) sentences++;
+      }
+      return sentences;
+    }
+
+    function countLinesAndParagraphs(text) {
+      const lines = text.split(/[\n\u2028\u2029]/);
+      let nonblankLines = 0;
+      let paragraphs = 0;
+      let insideParagraph = false;
+      for (const line of lines) {
+        const hasText = line.trim().length > 0;
+        if (hasText) nonblankLines++;
+        if (hasText && !insideParagraph) paragraphs++;
+        insideParagraph = hasText;
+      }
+      return { lineBreaks: lines.length - 1, nonblankLines, paragraphs };
+    }
+
+    function updateCounts() {
+      const text = input.value.replace(/\r\n?/g, '\n');
+      const { words, uniqueWords } = countWords(text);
+      const minutes = Math.round(words / readingSpeed);
+      const counts = {
+        words,
+        uniqueWords,
+        ...countCharacters(text),
+        sentences: countSentences(text),
+        ...countLinesAndParagraphs(text),
+        readingTime: words > 0 && words < readingSpeed ? '<1 min' : `${formatter.format(minutes)} min`,
+      };
+
+      for (const total of totals) {
+        const count = counts[total.id];
+        const value = typeof count === 'number' ? formatter.format(count) : count;
+        if (total.textContent !== value) total.textContent = value;
+      }
+      const message = `${formatter.format(words)} ${words === 1 ? 'word' : 'words'}`;
+      if (announcement.textContent !== message) announcement.textContent = message;
+      clear.disabled = text.length === 0;
+    }
+
+    input.addEventListener('input', updateCounts);
+    clear.addEventListener('click', () => {
+      input.value = '';
+      input.focus();
+      updateCounts();
+    });
+    updateCounts();
+  </script>
+</body>
+</html>

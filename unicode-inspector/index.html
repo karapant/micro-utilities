@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Inspect Unicode code points, hidden characters, lookalikes, and text encodings in your browser.">
+  <meta name="theme-color" content="#f0f3f7">
+  <title>Unicode Inspector</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="vendor/names.js" defer></script>
+  <script src="inspect.js" defer></script>
+  <script src="app.js" defer></script>
+  <link rel="stylesheet" href="../utility-nav.css">
+  <script src="../utility-nav.js" defer></script>
+</head>
+<body>
+  <nav class="micro-nav" aria-label="Utility navigation">
+    <div class="micro-nav-inner">
+      <a href="../index.html">All utilities</a>
+      <div data-browser-bookmark></div>
+    </div>
+  </nav>
+  <header class="site-header">
+    <div class="shell header-inner">
+      <h1 class="brand"><span class="brand-icon" aria-hidden="true">U+</span><span>Unicode <strong>Inspector</strong></span></h1>
+      <button class="button" type="button" id="example">Load example</button>
+    </div>
+  </header>
+
+  <main class="shell">
+    <section class="panel" aria-labelledby="text-heading">
+      <div class="panel-heading">
+        <h2 id="text-heading">Inspect text</h2>
+        <button class="button" type="button" id="clear" disabled>Clear</button>
+      </div>
+      <div class="source-area field">
+        <label for="source">Text to inspect</label>
+        <textarea id="source" placeholder="Paste or type text…" maxlength="100000" spellcheck="false" autocapitalize="off" autocomplete="off"></textarea>
+      </div>
+      <dl class="stats">
+        <div><dt>Grapheme clusters</dt><dd id="graphemes">0</dd></div>
+        <div><dt>Code points</dt><dd id="code-points">0</dd></div>
+        <div><dt>UTF-16 units</dt><dd id="utf16">0</dd></div>
+        <div><dt>UTF-8 bytes</dt><dd id="utf8">0</dd></div>
+      </dl>
+      <div class="panel-foot">
+        <p class="hint">Your text stays in this browser.</p>
+        <p id="summary" class="status" role="status"></p>
+      </div>
+    </section>
+
+    <section class="panel" aria-labelledby="points-heading">
+      <div class="panel-heading">
+        <h2 id="points-heading">Code points</h2>
+        <div class="actions">
+          <label class="filter"><input type="checkbox" id="flagged"> Flagged characters only</label>
+          <label for="search" class="sr-only">Filter code points</label>
+          <input id="search" type="search" placeholder="Name, character, or U+…" spellcheck="false" autocomplete="off">
+        </div>
+      </div>
+      <p class="hint empty" id="empty">Enter text to see its Unicode details.</p>
+      <div class="table-wrap" id="table-wrap" role="region" aria-label="Unicode code points table" tabindex="0" hidden>
+        <table>
+          <thead><tr><th scope="col">Position</th><th scope="col">Glyph</th><th scope="col">Code point</th><th scope="col">Name and notes</th><th scope="col">UTF-8 hex</th></tr></thead>
+          <tbody id="rows"></tbody>
+        </table>
+      </div>
+      <div class="panel-foot" id="pagination" hidden>
+        <p class="hint" id="page-label" role="status"></p>
+        <div class="actions">
+          <button class="button" id="previous" type="button">Previous</button>
+          <button class="button" id="next" type="button">Next</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="panel" aria-labelledby="transform-heading">
+      <div class="panel-heading">
+        <h2 id="transform-heading">Transform text</h2>
+        <div class="actions">
+          <label for="mode" class="sr-only">Text transformation</label>
+          <select id="mode">
+            <option value="escape">JavaScript escapes</option>
+            <option value="ascii">Convert to ASCII</option>
+            <option value="NFC">Normalize · NFC</option>
+            <option value="NFD">Normalize · NFD</option>
+            <option value="NFKC">Normalize · NFKC</option>
+            <option value="NFKD">Normalize · NFKD</option>
+          </select>
+          <button class="button primary" id="copy" type="button" disabled>Copy result</button>
+        </div>
+      </div>
+      <div class="source-area field">
+        <label for="result">Result</label>
+        <textarea id="result" readonly placeholder="Transformed text appears here…"></textarea>
+      </div>
+      <div class="panel-foot">
+        <p class="hint">Character names from Unicode 15.0 · <a href="vendor/UNICODE-LICENSE.txt">Data license</a></p>
+        <p id="transform-status" class="status" role="status"></p>
+      </div>
+    </section>
+  </main>
+</body>
+</html>

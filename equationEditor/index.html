@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Build equations visually and copy their LaTeX.">
+  <title>Formula Studio — Visual equation editor</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="vendor/katex/katex.js" defer></script>
+  <script src="editor.js" defer></script>
+  <link rel="stylesheet" href="../utility-nav.css">
+  <script src="../utility-nav.js" defer></script>
+</head>
+<body>
+  <nav class="micro-nav" aria-label="Utility navigation">
+    <div class="micro-nav-inner">
+      <a href="../index.html">All utilities</a>
+      <div data-browser-bookmark></div>
+    </div>
+  </nav>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="./index.html"><span class="brand-mark" aria-hidden="true">ƒ</span> Formula<span>Studio</span></a>
+      <div class="header-actions">
+        <button type="button" class="button" id="resume-draft" hidden>Resume draft</button>
+        <details class="examples" id="examples">
+          <summary class="button"><span class="book-icon" aria-hidden="true"></span> Examples <span class="chevron" aria-hidden="true"></span></summary>
+          <div class="examples-menu" id="examples-menu"></div>
+        </details>
+      </div>
+    </div>
+  </header>
+
+  <main aria-label="Equation editor">
+    <section class="workbench" aria-label="Equation workspace">
+      <aside class="palette" aria-labelledby="palette-title">
+        <h2 id="palette-title">Math toolbox</h2>
+        <div class="categories" id="categories"></div>
+      </aside>
+
+      <section class="workspace" aria-labelledby="editor-title">
+        <div class="panel-heading">
+          <h2 id="editor-title">Visual editor</h2>
+          <div class="actions">
+            <button type="button" class="button square" id="undo" aria-label="Undo" title="Undo">↶</button>
+            <button type="button" class="button square" id="redo" aria-label="Redo" title="Redo">↷</button>
+            <button type="button" class="button" id="add-row">Add row</button>
+            <button type="button" class="button square" id="remove-row" aria-label="Remove row" title="Remove current row">−</button>
+            <button type="button" class="button clear" id="clear">Clear</button>
+            <button type="button" class="button" id="print" title="Print or save as PDF">Print</button>
+          </div>
+        </div>
+        <div class="canvas" id="canvas">
+          <div class="equation" id="equation" role="group" aria-label="Editable equation"></div>
+        </div>
+        <div class="editor-hint"><span class="key-icon" aria-hidden="true">⌨</span> Click a box to edit. <kbd>Tab</kbd> moves between slots. <kbd>Enter</kbd> adds a row.</div>
+      </section>
+    </section>
+
+    <section class="output" aria-labelledby="output-title">
+      <div class="panel-heading">
+        <div class="output-label"><span class="code-icon" aria-hidden="true">&lt;/&gt;</span><h2 id="output-title">LaTeX output</h2></div>
+        <div class="actions output-actions">
+          <label class="sr-only" for="latex-format">LaTeX format</label>
+          <select class="select" id="latex-format">
+            <option value="plain">LaTeX only</option>
+            <option value="inline">Inline math</option>
+            <option value="display">Display math</option>
+          </select>
+          <button type="button" class="button copy" id="copy"><span class="copy-icon" aria-hidden="true"></span> <span id="copy-label">Copy LaTeX</span></button>
+        </div>
+      </div>
+      <pre><code id="latex"></code></pre>
+      <section class="render-panel" aria-labelledby="preview-title">
+        <h3 id="preview-title">Rendered equation</h3>
+        <div class="rendered-equation" id="rendered-equation"></div>
+      </section>
+      <p class="sr-only" id="status" role="status"></p>
+    </section>
+
+  </main>
+
+  <dialog id="matrix-dialog" aria-labelledby="matrix-title">
+    <form id="matrix-form" method="dialog">
+      <h2 id="matrix-title">Insert a matrix</h2>
+      <div class="dialog-fields">
+        <label>Rows<input type="number" name="rows" value="2" min="1" max="8" required autofocus></label>
+        <label>Columns<input type="number" name="columns" value="2" min="1" max="8" required></label>
+        <label>Brackets<select class="select" name="brackets">
+          <option value="bmatrix">Square [ ]</option>
+          <option value="pmatrix">Round ( )</option>
+          <option value="vmatrix">Vertical | |</option>
+          <option value="matrix">None</option>
+        </select></label>
+      </div>
+      <div class="actions dialog-actions">
+        <button class="button" type="button" id="matrix-cancel">Cancel</button>
+        <button class="button copy" type="submit">Insert matrix</button>
+      </div>
+    </form>
+  </dialog>
+  <dialog id="delimiter-dialog" aria-labelledby="delimiter-title">
+    <form id="delimiter-form" method="dialog">
+      <h2 id="delimiter-title">Insert delimiters</h2>
+      <div class="dialog-fields">
+        <label>Left delimiter<select class="select" name="left" autofocus></select></label>
+        <label>Right delimiter<select class="select" name="right"></select></label>
+      </div>
+      <div class="actions dialog-actions">
+        <button class="button" type="button" id="delimiter-cancel">Cancel</button>
+        <button class="button copy" type="submit" id="delimiter-insert">Insert delimiters</button>
+      </div>
+    </form>
+  </dialog>
+  <div id="print-equation" class="equation" aria-hidden="true"></div>
+</body>
+</html>

@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Convert between Unix timestamps, ISO 8601, and local time.">
+  <meta name="theme-color" content="#f0f3f7">
+  <title>Timestamp Converter</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="app.js" defer></script>
+  <link rel="stylesheet" href="../utility-nav.css">
+  <script src="../utility-nav.js" defer></script>
+</head>
+<body>
+  <nav class="micro-nav" aria-label="Utility navigation">
+    <div class="micro-nav-inner">
+      <a href="../index.html">All utilities</a>
+      <div data-browser-bookmark></div>
+    </div>
+  </nav>
+  <header class="site-header">
+    <div class="shell header-inner">
+      <h1 class="brand"><span class="brand-icon" aria-hidden="true">UTC</span><span>Timestamp <strong>Converter</strong></span></h1>
+      <button class="button" type="button" id="example">Use current time</button>
+    </div>
+  </header>
+
+  <main class="shell">
+    <section class="panel" aria-labelledby="workspace">
+      <div class="panel-heading">
+        <h2 id="workspace">Convert a time</h2>
+        <button class="button" id="clear" type="button" disabled>Clear</button>
+      </div>
+      <div class="stack">
+        <div class="grid">
+          <div class="field time-input">
+            <label for="unix">Unix timestamp</label>
+            <input id="unix" type="text" spellcheck="false" autocomplete="off" inputmode="decimal" placeholder="e.g. 1767225600" aria-describedby="status unit-hint">
+            <select id="unit" aria-label="Unix timestamp unit">
+              <option value="auto" selected>Auto-detect</option>
+              <option value="seconds">Seconds</option>
+              <option value="milliseconds">Milliseconds</option>
+            </select>
+          </div>
+          <div class="field time-input">
+            <label for="iso">ISO 8601 date and time</label>
+            <input id="iso" type="text" spellcheck="false" autocapitalize="off" autocomplete="off" placeholder="e.g. 2026-01-01T00:00:00Z" aria-describedby="status iso-hint">
+            <select id="zone" aria-label="Time zone when no offset is supplied">
+              <option value="local">Local</option>
+              <option value="utc">UTC</option>
+            </select>
+          </div>
+        </div>
+        <p class="hint" id="unit-hint">Auto-detect treats whole numbers with a magnitude of 100 billion or more as milliseconds.</p>
+        <p class="hint" id="iso-hint">The selected zone applies when there is no <code>Z</code> or UTC offset.</p>
+      </div>
+      <div class="panel-foot">
+        <p id="local-zone"></p>
+        <p class="status" id="status" role="status">Enter a Unix timestamp or an ISO date and time.</p>
+      </div>
+    </section>
+
+    <section class="panel" aria-labelledby="results-heading">
+      <div class="panel-heading">
+        <h2 id="results-heading">Converted time</h2>
+      </div>
+      <div class="stack">
+        <dl class="grid result-grid">
+          <div><dt>Unix seconds</dt><dd><span id="seconds">—</span><button class="button" type="button" data-copy="seconds" aria-label="Copy Unix seconds" disabled>Copy</button></dd></div>
+          <div><dt>Unix milliseconds</dt><dd><span id="milliseconds">—</span><button class="button" type="button" data-copy="milliseconds" aria-label="Copy Unix milliseconds" disabled>Copy</button></dd></div>
+          <div><dt>ISO 8601 (UTC)</dt><dd><span id="utc">—</span><button class="button" type="button" data-copy="utc" aria-label="Copy UTC ISO" disabled>Copy</button></dd></div>
+          <div><dt>Local date and time</dt><dd><span id="local">—</span><button class="button" type="button" data-copy="local" aria-label="Copy local date and time" disabled>Copy</button></dd></div>
+          <div class="zone-comparison">
+            <dt><label for="compare-zone">Compare another time zone</label></dt>
+            <dd class="zone-row">
+              <div class="field">
+                <input id="compare-zone" type="text" list="time-zones" placeholder="e.g. Asia/Tokyo" autocomplete="off" spellcheck="false" aria-describedby="zone-status">
+                <datalist id="time-zones"></datalist>
+                <p class="hint" id="zone-status" role="status" hidden></p>
+              </div>
+              <div class="zone-result">
+                <output id="comparison" for="compare-zone iso unix">—</output>
+                <button class="button" type="button" data-copy="comparison" aria-label="Copy comparison date and time" disabled>Copy</button>
+              </div>
+            </dd>
+          </div>
+        </dl>
+      </div>
+    </section>
+  </main>
+</body>
+</html>

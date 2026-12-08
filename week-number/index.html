@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Find the current ISO week or convert between dates and Monday–Sunday week ranges.">
+  <meta name="theme-color" content="#f0f3f7">
+  <title>Week Number Calculator</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="week.js" defer></script>
+  <script src="date-format.js" defer></script>
+  <script src="app.js" defer></script>
+  <link rel="stylesheet" href="../utility-nav.css">
+  <script src="../utility-nav.js" defer></script>
+</head>
+<body>
+  <nav class="micro-nav" aria-label="Utility navigation">
+    <div class="micro-nav-inner">
+      <a href="../index.html">All utilities</a>
+      <div data-browser-bookmark></div>
+    </div>
+  </nav>
+  <header class="site-header">
+    <div class="shell header-inner">
+      <h1 class="brand"><span class="brand-icon" aria-hidden="true"><span class="calendar-symbol"></span></span><span>Week Number <strong>Calculator</strong></span></h1>
+      <button class="button" type="button" id="today">This week</button>
+    </div>
+  </header>
+
+  <main class="shell">
+    <section class="week-summary" aria-label="Selected ISO week">
+      <div aria-live="polite" aria-atomic="true">
+        <p class="summary-label">ISO week</p>
+        <p class="week-code" id="week-code">—</p>
+        <p class="week-range" id="week-range">—</p>
+      </div>
+      <div class="week-nav" role="group" aria-label="Browse weeks">
+        <button class="button" type="button" id="previous">Previous week</button>
+        <button class="button" type="button" id="next">Next week</button>
+      </div>
+    </section>
+
+    <section class="panel" aria-labelledby="convert-heading">
+      <div class="panel-heading">
+        <h2 id="convert-heading">Find a week</h2>
+        <button class="button primary" type="button" id="copy">Copy week and dates</button>
+      </div>
+      <div class="input-grid">
+        <div class="field">
+          <label for="date">Date</label>
+          <div class="date-entry">
+            <input type="text" id="date" maxlength="28" autocomplete="off" spellcheck="false" aria-describedby="date-hint date-message">
+            <button type="button" class="button calendar-button" id="open-calendar" aria-label="Open date picker"><span class="calendar-symbol" aria-hidden="true"></span></button>
+            <input type="date" id="date-picker" min="0001-01-01" max="9999-12-31" aria-label="Choose a date" tabindex="-1" hidden>
+          </div>
+          <p class="hint" id="date-hint"></p>
+          <p class="message" id="date-message" role="status" hidden></p>
+        </div>
+        <div class="field">
+          <label for="week">ISO week</label>
+          <input type="text" id="week" placeholder="2026-W01" spellcheck="false" autocapitalize="characters" autocomplete="off" aria-describedby="week-hint week-message">
+          <p class="hint" id="week-hint">Use YYYY-Www, for example 2026-W01.</p>
+          <p class="message" id="week-message" role="status" hidden></p>
+        </div>
+      </div>
+      <h3 class="month-heading" id="week-month"></h3>
+      <div class="week-days" id="week-days" role="group" aria-labelledby="week-month"></div>
+      <div class="copy-fallback" id="copy-fallback" hidden>
+        <label for="copy-text">Week and date range</label>
+        <input id="copy-text" type="text" readonly>
+      </div>
+      <div class="panel-foot">
+        <p class="hint">ISO weeks start on Monday. Week 1 contains January 4.</p>
+        <p class="status" id="status" role="status"></p>
+      </div>
+    </section>
+  </main>
+</body>
+</html>

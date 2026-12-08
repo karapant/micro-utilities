@@ -1,0 +1,150 @@
+:root {
+  color-scheme: light;
+  --bg: #f0f3f7;
+  --surface: #fff;
+  --ink: #172334;
+  --muted: #4d5b6d;
+  --line: #d9e1eb;
+  --accent: #214d80;
+  --soft: #eaf1f8;
+  --editor: #f8fafc;
+  --error: #8c2935;
+  --mono: ui-monospace, "SFMono-Regular", Consolas, monospace;
+  font: 1rem/1.5 system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body { margin: 0; background: var(--bg); color: var(--ink); }
+h1, h2, p { margin: 0; }
+button, input { font: inherit; }
+:focus-visible { outline: 2px solid #39638e; outline-offset: 3px; }
+.shell { width: min(1120px, calc(100% - 64px)); margin-inline: auto; }
+.site-header { border-bottom: 1px solid var(--line); background: var(--surface); }
+.header-inner { min-height: 68px; display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.brand { display: flex; align-items: center; font-size: 1.125rem; line-height: 1.2; letter-spacing: -.025em; }
+.brand strong { color: var(--accent); }
+.brand-icon {
+  display: grid;
+  width: 35px;
+  height: 35px;
+  flex: none;
+  place-items: center;
+  margin-right: 10px;
+  border-radius: 6px;
+  background: var(--accent);
+  color: white;
+}
+main { padding-block: 22px 32px; }
+.panel {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  box-shadow: 0 2px 6px #142b4909;
+}
+.panel-heading, .panel-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px 14px;
+  min-height: 54px;
+  padding: 8px 19px;
+}
+.panel-heading { border-bottom: 1px solid var(--line); }
+h2 { font-size: 1rem; font-weight: 730; letter-spacing: -.02em; }
+.button {
+  min-height: 35px;
+  padding: 6px 12px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  color: #314259;
+  background: var(--surface);
+  font-size: .875rem;
+  font-weight: 650;
+  white-space: nowrap;
+  cursor: pointer;
+}
+.button:enabled:hover { background-color: var(--soft); border-color: #9bb6d2; }
+.button:disabled { opacity: .43; cursor: default; }
+.primary { color: white; background: var(--accent); border-color: var(--accent); }
+.primary:enabled:hover { background: #17385d; border-color: #17385d; }
+input {
+  width: 100%;
+  min-width: 0;
+  min-height: 39px;
+  padding: 7px 10px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--editor);
+  color: var(--ink);
+  font: .9rem/1.5 var(--mono);
+}
+input[aria-invalid="true"] { border-color: var(--error); }
+.hint, .status, .message { color: var(--muted); font-size: .875rem; }
+.message { color: var(--error); }
+
+.panel + .panel { margin-top: 16px; }
+.panel-foot { min-height: 46px; border-top: 1px solid var(--line); }
+.actions { display: flex; flex-wrap: wrap; align-items: center; gap: 7px; }
+.field { display: grid; gap: 5px; align-content: start; min-width: 0; }
+.field label { font-size: .875rem; font-weight: 700; }
+input, select, textarea { font: inherit; }
+select, textarea {
+  min-width: 0;
+  min-height: 39px;
+  padding: 7px 10px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--editor);
+  color: var(--ink);
+  font-size: .9rem;
+}
+textarea { width: 100%; resize: vertical; font: .95rem/1.5 var(--mono); }
+.status[data-state="error"] { color: var(--error); }
+.sr-only { position: absolute; width: 1px; height: 1px; clip-path: inset(50%); overflow: hidden; white-space: nowrap; }
+@media (max-width: 760px) { .shell { width: calc(100% - 36px); } }
+@media (max-width: 540px) {
+  .shell { width: calc(100% - 24px); }
+  main { padding-top: 13px; }
+  .panel-heading, .panel-foot { padding-inline: 12px; }
+}
+
+.source-area { padding: 14px 19px; }
+.source-area textarea { min-height: 7rem; }
+#result { min-height: 5rem; }
+.stats { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; margin: 0; padding: 0 19px 14px; }
+.stats > div { background: var(--soft); border-radius: 8px; padding: 7px 10px; }
+.stats dt { font-size: .82rem; color: var(--muted); }
+.stats dd { margin: 0; font: 700 1.15rem/1.3 var(--mono); color: var(--accent); }
+.filter { display: inline-flex; gap: 6px; align-items: center; color: var(--muted); font-size: .875rem; }
+.filter input { width: auto; min-height: 0; margin: 0; accent-color: var(--accent); }
+#search { width: min(100%, 12rem); }
+.table-wrap { overflow-x: auto; max-height: 31rem; }
+.table-wrap:focus-visible { outline-offset: -2px; }
+table { width: 100%; border-collapse: separate; border-spacing: 0; text-align: left; }
+th, td { padding: 7px 9px; border-bottom: 1px solid var(--line); vertical-align: middle; }
+th { position: sticky; top: 0; z-index: 1; background: var(--editor); font-size: .82rem; white-space: nowrap; }
+td { font-size: .875rem; }
+th:first-child, td:first-child { padding-left: 19px; }
+th:last-child, td:last-child { padding-right: 19px; }
+tbody tr:last-child td { border-bottom: 0; }
+td.position, td.point, td.bytes { width: 1%; font-family: var(--mono); white-space: nowrap; }
+td.position small { display: block; color: var(--muted); font: .75rem system-ui, sans-serif; }
+td.glyph { width: 1%; min-width: 62px; font-size: 1.2rem; }
+td.glyph[data-placeholder="true"] { font: 700 .75rem var(--mono); }
+td.glyph span { display: inline-block; padding: 1px 5px; background: var(--soft); border-radius: 4px; }
+td.notes { min-width: 11rem; overflow-wrap: anywhere; }
+td.notes small { display: block; color: var(--error); font-size: .79rem; }
+tr.flagged td:first-child { box-shadow: inset 3px 0 #b86464; }
+.empty { padding: 14px 19px; }
+.panel-foot a { color: var(--accent); }
+@media (max-width: 540px) {
+  .source-area, .stats, .empty { padding-inline: 12px; }
+  .stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  th, td { padding-inline: 5px; font-size: .75rem; }
+  th:first-child, td:first-child { padding-left: 8px; }
+  td.position small { position: absolute; clip-path: inset(50%); overflow: hidden; width: 1px; height: 1px; }
+  td.glyph { min-width: 43px; }
+  td.notes { min-width: 7rem; }
+  td.notes small { font-size: .75rem; }
+}

@@ -1,0 +1,181 @@
+:root {
+  color-scheme: light;
+  --bg: #f0f3f7;
+  --surface: #fff;
+  --ink: #172334;
+  --muted: #4d5b6d;
+  --line: #d9e1eb;
+  --accent: #214d80;
+  --soft: #eaf1f8;
+  --editor: #f8fafc;
+  --error: #8c2935;
+  --mono: ui-monospace, "SFMono-Regular", Consolas, monospace;
+  font: 1rem/1.5 system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body { margin: 0; background: var(--bg); color: var(--ink); }
+h1, h2, p { margin: 0; }
+button, input { font: inherit; }
+:focus-visible { outline: 2px solid #39638e; outline-offset: 3px; }
+.shell { width: min(950px, calc(100% - 64px)); margin-inline: auto; }
+.site-header { border-bottom: 1px solid var(--line); background: var(--surface); }
+.header-inner { min-height: 68px; display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.brand { display: flex; align-items: center; font-size: 1.125rem; line-height: 1.2; letter-spacing: -.025em; }
+.brand strong { color: var(--accent); }
+.brand-icon {
+  display: grid;
+  width: 35px;
+  height: 35px;
+  flex: none;
+  place-items: center;
+  margin-right: 10px;
+  border-radius: 6px;
+  background: var(--accent);
+  color: white;
+}
+.calendar-symbol {
+  position: relative;
+  width: 17px;
+  height: 15px;
+  border: 1.5px solid currentColor;
+  border-radius: 2px;
+  background: linear-gradient(currentColor, currentColor) 0 3px / 100% 1px no-repeat;
+}
+.calendar-symbol::before {
+  content: "";
+  position: absolute;
+  top: -4px;
+  left: 3px;
+  right: 3px;
+  height: 5px;
+  border-inline: 1.5px solid currentColor;
+}
+.calendar-symbol::after {
+  content: "";
+  position: absolute;
+  top: 7px;
+  left: 3px;
+  width: 3px;
+  height: 3px;
+  background: currentColor;
+  box-shadow: 5px 0 currentColor;
+}
+main { padding-block: 22px 32px; }
+.week-summary {
+  display: flex;
+  justify-content: space-between;
+  align-items: end;
+  flex-wrap: wrap;
+  gap: 16px;
+  padding: 21px 23px;
+  margin-bottom: 16px;
+  border-radius: 10px;
+  color: white;
+  background: linear-gradient(117deg, #172f4e, #234c79);
+}
+.summary-label { color: #d3e6fb; font-weight: 650; font-size: .875rem; }
+.week-code { font: 690 clamp(2.15rem, 5vw, 3.75rem)/1.12 var(--mono); letter-spacing: -.07em; }
+.week-range { margin-top: 6px; color: #e2edf9; }
+.week-nav { display: flex; flex-wrap: wrap; gap: 7px; }
+.panel {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  box-shadow: 0 2px 6px #142b4909;
+}
+.panel-heading, .panel-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px 14px;
+  min-height: 54px;
+  padding: 8px 19px;
+}
+.panel-heading { border-bottom: 1px solid var(--line); }
+h2 { font-size: 1rem; font-weight: 730; letter-spacing: -.02em; }
+.button {
+  min-height: 35px;
+  padding: 6px 12px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  color: #314259;
+  background: var(--surface);
+  font-size: .875rem;
+  font-weight: 650;
+  white-space: nowrap;
+  cursor: pointer;
+}
+.button:enabled:hover { background-color: var(--soft); border-color: #9bb6d2; }
+.button:disabled { opacity: .43; cursor: default; }
+.primary { color: white; background: var(--accent); border-color: var(--accent); }
+.primary:enabled:hover { background: #17385d; border-color: #17385d; }
+.week-nav .button { border-color: #7492b3; color: #fff; background: #264b72; }
+.week-nav .button:enabled:hover { background: #345d87; border-color: #b2c9e2; }
+.week-nav .button:focus-visible { outline-color: #accef5; }
+.input-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px 16px; padding: 15px 19px; }
+.field, .copy-fallback { display: grid; gap: 5px; align-content: start; min-width: 0; }
+.field label, .copy-fallback label { font-size: .875rem; font-weight: 700; }
+input {
+  width: 100%;
+  min-width: 0;
+  min-height: 39px;
+  padding: 7px 10px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--editor);
+  color: var(--ink);
+  font: .9rem/1.5 var(--mono);
+}
+input[aria-invalid="true"] { border-color: var(--error); }
+.hint, .status, .message { color: var(--muted); font-size: .875rem; }
+.message { color: var(--error); }
+.month-heading { margin: 0 0 7px; padding-inline: 19px; font-size: .9rem; font-weight: 720; }
+.week-days { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 7px; padding: 0 19px 16px; }
+.day {
+  display: grid;
+  align-content: center;
+  gap: 3px;
+  min-height: 61px;
+  padding: 5px 1px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  color: var(--ink);
+  background: var(--editor);
+  text-align: center;
+  cursor: pointer;
+  position: relative;
+}
+.day-name { color: var(--muted); font-size: .75rem; }
+.day time { font: 700 1rem var(--mono); }
+.day:enabled:hover { border-color: #9bb6d2; background: #f0f5fb; }
+.day[aria-pressed="true"] { color: var(--accent); border-color: #6b95c1; background: var(--soft); }
+.day[aria-current="date"]::after {
+  content: "";
+  position: absolute;
+  left: calc(50% - 2px);
+  bottom: 4px;
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: var(--accent);
+}
+.day:disabled { opacity: .6; cursor: default; }
+.panel-foot { min-height: 46px; border-top: 1px solid var(--line); }
+.copy-fallback { padding: 0 19px 12px; }
+@media (max-width: 760px) { .shell { width: calc(100% - 36px); } }
+@media (max-width: 540px) {
+  .shell { width: calc(100% - 24px); }
+  main { padding-top: 13px; }
+  .week-summary { padding: 14px 12px; }
+  .input-grid { grid-template-columns: minmax(0, 1fr); }
+  .input-grid, .panel-heading, .panel-foot, .month-heading, .week-days, .copy-fallback { padding-inline: 12px; }
+  .week-days { gap: 4px; }
+  .day { min-height: 55px; }
+}
+
+.date-entry { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 5px; position: relative; }
+.calendar-button { display: grid; place-items: center; min-width: 39px; color: var(--accent); }
+#date-picker { position: absolute; right: 0; top: 100%; width: 39px; opacity: 0; pointer-events: none; }
+#date-picker.picker-visible { position: static; grid-column: 1 / -1; width: 100%; opacity: 1; pointer-events: auto; }
