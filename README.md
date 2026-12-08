@@ -1,6 +1,6 @@
 # Micro Utilities
 
-A collection of browser-based tools for text, data, time, measurements, and LaTeX, with a central directory.
+Micro-utilities for productivity: a collection of free, browser-based tools for text, data, time, measurements, Unicode and more.
 
 - **Writing and text** — Markdown Editor, Text Counter, Text Diff, Unicode Inspector
 - **Data and web** — CSV Table Viewer, JSON Beautifier & Validator, Regex Tester, URL Parser
@@ -10,6 +10,10 @@ A collection of browser-based tools for text, data, time, measurements, and LaTe
 ## Run locally
 
 Open [index.html](index.html), or serve the folder with `python3 -m http.server 8000` and open `http://localhost:8000`. The utilities use plain HTML, CSS, and JavaScript with no build step.
+
+## Deploy to GitHub Pages
+
+The [GitHub Pages workflow](.github/workflows/deploy-pages.yml) deploys the site from the repository root whenever a commit is pushed to `main`. Set **Settings → Pages → Build and deployment → Source** to **GitHub Actions** once, then the site is published at <https://karapant.github.io/micro-utilities/>.
 
 Use **Browser bookmark** in the directory bar for your browser’s bookmark instructions. Meeting Planner uses [Open-Meteo and GeoNames](https://open-meteo.com/en/docs/geocoding-api) for place searches. Its public API is subject to [Open-Meteo’s terms](https://open-meteo.com/en/terms).
 
